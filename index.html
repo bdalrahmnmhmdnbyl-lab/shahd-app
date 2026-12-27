@@ -195,7 +195,7 @@
       transition: max-height 0.45s ease, opacity 0.3s ease, margin-top 0.3s ease;
     }
     .nasheed-card.open .nasheed-drawer {
-      max-height: 640px;
+      max-height: 680px;
       opacity: 1;
       margin-top: 12px;
       padding-top: 12px;
@@ -345,7 +345,7 @@
         </div>
       </div>
 
-      <!-- كارت الأنشودة -->
+      <!-- كارت الأنشودة والأغنية -->
       <div class="card nasheed-card" id="nasheedCard">
         <div class="nasheed-top" onclick="toggleNasheedExpand(event)" role="button" tabindex="0" aria-expanded="false">
           <button class="play-btn" id="nasheedPlayBtn" type="button" onclick="event.stopPropagation(); toggleNasheedDrawerAndFrame()">▶</button>
@@ -358,6 +358,11 @@
         </div>
 
         <div class="nasheed-drawer" id="nasheedDrawer">
+          <div class="btn-row" style="margin-bottom:10px;">
+            <button class="btn-gold" type="button" id="trackBtnNasheed" onclick="selectTrack('nasheed')">🕌 بشراكي اليوم</button>
+            <button class="btn-dark" type="button" id="trackBtnAlf" onclick="selectTrack('alf')">🎵 ألف ما شاء الله</button>
+          </div>
+
           <div class="nasheed-note">
             يا أم عدي كلمات عماد عيد إنشاد وألحان د محمد مغاوري 🤍✨
           </div>
@@ -467,7 +472,7 @@
       <div class="card">
         <div class="card-head"><span>💌 رسائل سريعة</span></div>
         <p style="font-size:14px;line-height:1.8;color:var(--rose-soft);">
-          تم ربط أنشودة بشراكي اليوم أيا عمري بالرابط المباشر على يوتيوب ويمكنك فتحها أو نسخ اللينك من داخل الكارت.
+          يمكنك التبديل داخل الكارت بين أنشودة بشراكي اليوم أيا عمري وأغنية ألف ما شاء الله عليك لرامي صبري وفتح أي منهما على يوتيوب أو نسخ رابطها.
         </p>
       </div>
     </div>
@@ -593,17 +598,59 @@
 
     nextMoodQuote();
 
-    /* Nasheed Card */
-    const NASHEED_VIDEO_ID = 'Xn4IdApc2CY';
-    const NASHEED_URL = 'http://www.youtube.com/watch?v=Xn4IdApc2CY';
+    /* Nasheed & Song Switcher */
+    const TRACKS = {
+      nasheed: {
+        id: 'Xn4IdApc2CY',
+        url: 'http://www.youtube.com/watch?v=Xn4IdApc2CY',
+        title: 'بشراكي اليوم أيا عمري',
+        status: 'د. محمد مغاوري • دوسي لفتح المشغل والكلمات',
+        note: 'يا أم عدي كلمات عماد عيد إنشاد وألحان د محمد مغاوري 🤍✨',
+        lyrics: 'بشراك اليوم أيا عمري فالآن تحقق ما رمنا<br />بحلال الله تجمعنا ولأجله كنا قد صمنا<br />يا سكن النفس ومأمنها قري عينا قد أكملنا نصف الدين'
+      },
+      alf: {
+        id: 'RntzFVW3g74',
+        url: 'http://www.youtube.com/watch?v=RntzFVW3g74',
+        title: 'ألف ما شاء الله عليك - رامي صبري',
+        status: 'Raw Entertainment • دوسي لفتح المشغل',
+        note: 'أغنيتنا المفضلة من رامي صبري 💖✨',
+        lyrics: 'ألف ما شاء الله عليك يا جمال عينيك يا قمر منور لي حياتي'
+      }
+    };
+
+    let activeTrackKey = 'nasheed';
     let nasheedLoaded = false;
 
-    function mountNasheedIframe(autoplay = false) {
+    function applyTrackMeta(autoplay = false) {
+      const t = TRACKS[activeTrackKey];
+      document.querySelector('#nasheedCard .player-meta strong').textContent = t.title;
+      document.getElementById('nasheedStatus').textContent = t.status;
+      document.querySelector('#nasheedDrawer .nasheed-note').textContent = t.note;
+      document.querySelector('#nasheedDrawer .nasheed-lyrics').innerHTML = t.lyrics;
+
+      const linkEl = document.querySelector('#nasheedDrawer .nasheed-link');
+      if (linkEl) linkEl.href = t.url;
+
+      const btnN = document.getElementById('trackBtnNasheed');
+      const btnA = document.getElementById('trackBtnAlf');
+      if (btnN && btnA) {
+        btnN.className = activeTrackKey === 'nasheed' ? 'btn-gold' : 'btn-dark';
+        btnA.className = activeTrackKey === 'alf' ? 'btn-gold' : 'btn-dark';
+      }
+
       const wrap = document.getElementById('nasheedEmbedWrap');
-      if (!wrap) return;
-      const src = `https://www.youtube-nocookie.com/embed/${NASHEED_VIDEO_ID}?rel=0${autoplay ? '&autoplay=1' : ''}`;
-      wrap.innerHTML = `<iframe src="${src}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="بشراكي اليوم أيا عمري"></iframe>`;
-      nasheedLoaded = true;
+      if (wrap && (nasheedLoaded || autoplay)) {
+        const src = `https://www.youtube-nocookie.com/embed/${t.id}?rel=0${autoplay ? '&autoplay=1' : ''}`;
+        wrap.innerHTML = `<iframe src="${src}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="${t.title}"></iframe>`;
+        nasheedLoaded = true;
+      }
+    }
+
+    function selectTrack(key) {
+      if (!TRACKS[key]) return;
+      activeTrackKey = key;
+      document.getElementById('nasheedCard').classList.add('open');
+      applyTrackMeta(true);
     }
 
     function toggleNasheedExpand(e) {
@@ -613,26 +660,25 @@
       const top = card.querySelector('.nasheed-top');
       const isOpen = card.classList.toggle('open');
       top.setAttribute('aria-expanded', String(isOpen));
-      if (isOpen && !nasheedLoaded) mountNasheedIframe(false);
+      if (isOpen) applyTrackMeta(false);
     }
 
     function toggleNasheedDrawerAndFrame() {
       const card = document.getElementById('nasheedCard');
       const btn = document.getElementById('nasheedPlayBtn');
-      const status = document.getElementById('nasheedStatus');
       const top = card.querySelector('.nasheed-top');
-
       card.classList.add('open');
       card.classList.add('playing');
       top.setAttribute('aria-expanded', 'true');
-      mountNasheedIframe(true);
+      applyTrackMeta(true);
       btn.textContent = '❚❚';
-      status.textContent = 'تم فتح المشغل • استمتعوا سوا';
+      document.getElementById('nasheedStatus').textContent = 'تم فتح المشغل • استمتعوا سوا';
     }
 
     function copyNasheedLink() {
-      if (navigator.clipboard) navigator.clipboard.writeText(NASHEED_URL).catch(() => {});
-      document.getElementById('nasheedStatus').textContent = 'تم نسخ لينك الأنشودة ✓';
+      const url = TRACKS[activeTrackKey].url;
+      if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+      document.getElementById('nasheedStatus').textContent = 'تم نسخ اللينك ✓';
     }
 
     /* Daily 12 PM Message */
