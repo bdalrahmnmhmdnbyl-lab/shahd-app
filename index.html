@@ -2,687 +2,382 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>شهد | عالمنا الخاص</title>
-  <meta name="theme-color" content="#ff4d6d" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="شهد" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#3B0914" />
+  <title>شهد • 2027</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <style>
     :root {
-      --bg1: #1a0b1e;
-      --bg2: #2d0f2a;
-      --bg3: #0f172a;
-      --accent: #ff4d6d;
-      --accent2: #ffb703;
-      --soft: #ffccd5;
-      --glass: rgba(255, 255, 255, 0.08);
-      --glass-border: rgba(255, 255, 255, 0.16);
-      --text: #fff5f7;
-      --muted: #e5c3cb;
+      --burgundy-dark: #26050C;
+      --burgundy: #4A0E1B;
+      --burgundy-mid: #681427;
+      --burgundy-soft: #8A1E36;
+      --rose-mist: #F6ECEE;
+      --rose-muted: #D8B8C0;
+      --gold: #E7C687;
+      --gold-soft: rgba(231, 198, 135, 0.22);
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --border: rgba(231, 198, 135, 0.28);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: 'Cairo', sans-serif;
-      background: linear-gradient(-45deg, #1a0b1e, #3b0d2c, #1f1135, #2b0f26);
-      background-size: 400% 400%;
-      animation: gradientBG 14s ease infinite;
-      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #681427 0%, #3B0914 48%, #1E0409 100%);
+      color: var(--rose-mist);
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 40px;
     }
-    @keyframes gradientBG {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-    /* Floating hearts background */
-    .floating-bg {
+
+    /* بوابة شهد الملكية (الاختيار الأول) */
+    #royal-gate {
       position: fixed;
       inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 0;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(231, 198, 135, 0.14), transparent 55%),
+        linear-gradient(165deg, #2A060E 0%, #4A0E1B 52%, #1D0308 100%);
+      transition: opacity 0.65s ease, visibility 0.65s ease, transform 0.65s ease;
     }
-    .float-item {
-      position: absolute;
-      bottom: -40px;
-      font-size: 18px;
+
+    #royal-gate.hidden {
       opacity: 0;
-      animation: floatUp linear infinite;
+      visibility: hidden;
+      transform: scale(1.04);
+      pointer-events: none;
     }
-    @keyframes floatUp {
-      0% { transform: translateY(0) scale(0.7) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.55; }
-      85% { opacity: 0.35; }
-      100% { transform: translateY(-110vh) scale(1.2) rotate(360deg); opacity: 0; }
-    }
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 560px;
-      margin: 0 auto;
-      padding: 18px 16px;
-    }
-    .sync-bar {
-      display: flex;
+
+    .crown-badge {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 8px;
-      font-size: 12px;
-      color: var(--soft);
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--glass-border);
+      padding: 6px 16px;
       border-radius: 999px;
-      padding: 6px 14px;
-      margin: 0 auto 14px;
-      width: fit-content;
+      border: 1px solid var(--border);
+      background: rgba(231, 198, 135, 0.1);
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 18px;
     }
-    .sync-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 10px #4ade80;
-      animation: pulseDot 1.8s infinite;
-    }
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.6; }
-    }
-    /* Hero Logo */
-    .hero {
-      text-align: center;
-      padding: 20px 12px 16px;
-    }
-    .logo-wrap {
-      display: inline-block;
-      padding: 12px 34px;
-      border-radius: 28px;
-      background: rgba(255, 77, 109, 0.14);
-      border: 1.5px solid rgba(255, 183, 3, 0.45);
-      box-shadow: 0 0 35px rgba(255, 77, 109, 0.35), inset 0 0 20px rgba(255, 183, 3, 0.15);
-      animation: logoPulse 2.6s ease-in-out infinite;
-    }
-    @keyframes logoPulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 30px rgba(255,77,109,0.35); }
-      50% { transform: scale(1.045); box-shadow: 0 0 50px rgba(255,183,3,0.55); }
-    }
-    .logo-title {
-      font-family: 'Amiri', serif;
-      font-size: 56px;
-      line-height: 1.15;
-      background: linear-gradient(90deg, #fff5f7, #ffb703, #ff758f, #fff5f7);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: shimmer 4s linear infinite;
-    }
-    @keyframes shimmer {
-      to { background-position: 200% center; }
-    }
-    /* Nicknames rotating ticker */
-    .nickname-box {
-      margin-top: 14px;
-      min-height: 38px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--accent2);
-      text-shadow: 0 0 12px rgba(255,183,3,0.45);
-    }
-    .nickname-text {
-      display: inline-block;
-      transition: all 0.45s ease;
-    }
-    .card {
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-border);
-      border-radius: 22px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.28);
-    }
-    .card h2 {
-      font-size: 18px;
-      margin-bottom: 12px;
-      color: var(--soft);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    /* Counters */
-    .counter-grid {
+
+    .royal-logo {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: radial-gradient(circle, rgba(231, 198, 135, 0.18), rgba(38, 5, 12, 0.85));
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .time-box {
-      background: rgba(0,0,0,0.28);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 14px;
-      padding: 10px 4px;
-      text-align: center;
-    }
-    .time-val {
-      font-size: 22px;
-      font-weight: 800;
-      color: #fff;
-      font-variant-numeric: tabular-nums;
-    }
-    .time-lbl {
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .counter-title {
-      font-size: 14px;
-      color: var(--accent2);
+      place-items: center;
+      font-size: 2.3rem;
       font-weight: 700;
-      margin: 10px 0 6px;
-      text-align: center;
+      color: var(--gold);
+      box-shadow: 0 0 36px rgba(231, 198, 135, 0.25);
+      animation: pulseGlow 2.8s ease-in-out infinite;
+      margin-bottom: 20px;
     }
-    .progress-wrap {
-      width: 100%;
-      height: 10px;
-      background: rgba(255,255,255,0.12);
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 24px rgba(231, 198, 135, 0.2); transform: scale(1); }
+      50% { box-shadow: 0 0 46px rgba(231, 198, 135, 0.42); transform: scale(1.03); }
+    }
+
+    .gate-title {
+      font-size: 2rem;
+      color: var(--rose-mist);
+      margin-bottom: 8px;
+    }
+
+    .gate-nickname {
+      font-size: 1.05rem;
+      color: var(--gold);
+      min-height: 1.6em;
+      margin-bottom: 14px;
+    }
+
+    .gate-sub {
+      max-width: 360px;
+      color: var(--rose-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .enter-btn {
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #E7C687 0%, #C79B52 100%);
+      color: #2B060F;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 14px 34px;
       border-radius: 999px;
-      overflow: hidden;
-      margin-top: 8px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .progress-bar {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      width: 0%;
-      transition: width 0.8s ease;
+
+    .enter-btn:active { transform: scale(0.97); }
+
+    /* التطبيق الرئيسي */
+    .app {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
     }
-    /* Daily message */
-    .daily-msg {
-      background: linear-gradient(135deg, rgba(255,77,109,0.22), rgba(255,183,3,0.12));
-      border: 1px solid rgba(255,183,3,0.35);
-      border-radius: 16px;
-      padding: 14px;
-      font-size: 15px;
-      line-height: 1.8;
+
+    .hero {
+      background: linear-gradient(145deg, rgba(104, 20, 39, 0.72), rgba(38, 5, 12, 0.88));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 20px;
       text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
+    }
+
+    .year-pill {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
       margin-bottom: 12px;
     }
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    button {
-      font-family: 'Cairo', sans-serif;
-      border: none;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.2s ease;
-    }
-    button:active { transform: scale(0.96); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #ff758f);
-      color: #fff;
-      flex: 1;
-    }
-    .btn-secondary {
-      background: rgba(255,255,255,0.12);
-      color: #fff;
-      border: 1px solid var(--glass-border);
-      flex: 1;
-    }
-    /* Timeline */
-    .timeline {
-      position: relative;
-      padding-right: 18px;
-      border-right: 2px dashed rgba(255,183,3,0.5);
-    }
-    .tl-item {
-      position: relative;
-      margin-bottom: 14px;
-      background: rgba(0,0,0,0.22);
-      border-radius: 14px;
-      padding: 10px 12px;
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-    .tl-item::before {
-      content: '❤';
-      position: absolute;
-      right: -28px;
-      top: 12px;
-      font-size: 14px;
-      color: var(--accent);
-      text-shadow: 0 0 8px var(--accent);
-    }
-    .tl-date {
-      font-size: 12px;
-      color: var(--accent2);
-      font-weight: 700;
-    }
-    .tl-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin-top: 2px;
-    }
-    /* Open when */
-    .open-grid {
+
+    h1 { font-size: 1.7rem; margin-bottom: 6px; }
+    .sub { color: var(--rose-muted); font-size: 0.92rem; line-height: 1.6; }
+
+    .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 12px;
+      margin-bottom: 16px;
     }
-    .open-btn {
-      background: rgba(255,255,255,0.09);
-      border: 1px solid rgba(255,183,3,0.3);
-      color: var(--text);
-      padding: 12px 8px;
-      border-radius: 14px;
-      font-size: 13px;
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 16px;
+      backdrop-filter: blur(8px);
     }
-    /* Inputs & Lists */
-    .input-group {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
+
+    .grid-2 .card { margin-bottom: 0; text-align: center; }
+
+    .metric-val {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin: 6px 0 2px;
     }
-    input, textarea {
-      font-family: 'Cairo', sans-serif;
-      background: rgba(0,0,0,0.28);
-      border: 1px solid var(--glass-border);
-      color: #fff;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 13px;
-      width: 100%;
-    }
-    input::placeholder, textarea::placeholder { color: #b997a2; }
-    .list-item {
+
+    .metric-lbl { font-size: 0.82rem; color: var(--rose-muted); }
+
+    .section-title {
+      font-size: 1rem;
+      color: var(--gold);
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      background: rgba(0,0,0,0.22);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
     }
-    .list-item.done .item-text {
-      text-decoration: line-through;
-      opacity: 0.6;
-    }
-    .item-actions { display: flex; gap: 6px; }
-    .icon-btn {
-      background: rgba(255,255,255,0.1);
-      color: #fff;
-      padding: 5px 8px;
-      border-radius: 8px;
-      font-size: 12px;
-    }
-    /* Modal */
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.72);
-      display: none;
+
+    .timeline { list-style: none; display: grid; gap: 10px; }
+    .timeline li {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 99;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(38, 5, 12, 0.52);
+      border: 1px solid rgba(231, 198, 135, 0.14);
+      font-size: 0.9rem;
     }
-    .modal-bg.show { display: flex; }
-    .modal-card {
-      background: #2b0f26;
-      border: 1.5px solid var(--accent2);
-      border-radius: 22px;
-      padding: 22px;
-      max-width: 420px;
+    .timeline span:last-child { color: var(--gold); font-weight: 600; }
+
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(231, 198, 135, 0.14);
+      color: var(--rose-mist);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .note-input {
       width: 100%;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(24, 3, 8, 0.75);
+      color: var(--rose-mist);
+      margin-bottom: 10px;
     }
-    .modal-card h3 { color: var(--accent2); margin-bottom: 10px; }
-    .modal-card p { line-height: 1.8; margin-bottom: 16px; font-size: 15px; }
+
+    .notes-list { list-style: none; display: grid; gap: 8px; margin-top: 10px; }
+    .notes-list li {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border-right: 3px solid var(--gold);
+      font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
-  <div class="floating-bg" id="floatingBg"></div>
 
-  <div class="container">
-    <div class="sync-bar">
-      <span class="sync-dot" id="syncDot"></span>
-      <span id="syncText">جاهز للعمل والمزامنة</span>
-    </div>
+  <!-- بوابة شهد الملكية -->
+  <section id="royal-gate" aria-label="بوابة الدخول">
+    <div class="crown-badge">✦ أول سنة خطوبة • 2027 ✦</div>
+    <div class="royal-logo">شهد</div>
+    <h2 class="gate-title">أهلًا بكِ يا شهد</h2>
+    <div class="gate-nickname" id="gate-nickname">شوشتي</div>
+    <p class="gate-sub">
+      نبدأ 2027 وإحنا مع بعض بخطوة أعمق وأجمل. جاهزة تفتحي عالمنا الصغير؟
+    </p>
+    <button class="enter-btn" id="enter-btn" type="button">ادخلي عالمك ♥</button>
+  </section>
 
-    <div class="hero">
-      <div class="logo-wrap">
-        <div class="logo-title">شهد</div>
+  <!-- التطبيق الرئيسي -->
+  <main class="app">
+    <header class="hero">
+      <div class="year-pill">2027 • عامنا الأول مخطوبين</div>
+      <h1>عالم شهد</h1>
+      <p class="sub" id="daily-message">رسالة 12:00 الظهر: كل عام وأنتِ أجمل بداية في 2027.</p>
+    </header>
+
+    <section class="grid-2">
+      <div class="card">
+        <div class="metric-lbl">العد التنازلي لـ 2027</div>
+        <div class="metric-val" id="cd-2027">--</div>
+        <div class="metric-lbl">يوم</div>
       </div>
-      <div class="nickname-box">
-        <span>يا</span>
-        <span class="nickname-text" id="nicknameText">شوشتي</span>
-        <span>♥</span>
+      <div class="card">
+        <div class="metric-lbl">العد التنازلي للفرح</div>
+        <div class="metric-val" id="cd-wedding">--</div>
+        <div class="metric-lbl">23 / 7 / 2029</div>
       </div>
-    </div>
+    </section>
 
-    <!-- Daily Love Message & Notification -->
-    <div class="card">
-      <h2>💌 رسالة النهاردة ليكي</h2>
-      <div class="daily-msg" id="dailyMessage"></div>
+    <section class="card">
+      <div class="section-title">
+        <span>محطاتنا</span>
+        <button class="btn" style="flex:0;min-width:auto;padding:5px 12px;font-size:0.8rem;" onclick="openGate()">إعادة البوابة</button>
+      </div>
+      <ul class="timeline">
+        <li><span>أول مكالمة مع والدها</span><span>13 / 6 / 2026</span></li>
+        <li><span>أول زيارة</span><span>20 / 6 / 2026</span></li>
+        <li><span>مكالمة الأهل</span><span>16 / 7 / 2026</span></li>
+        <li><span>قراءة الفاتحة</span><span>23 / 7 / 2026</span></li>
+        <li><span>حفل الخطوبة الرسمي</span><span>6 / 9 / 2026</span></li>
+        <li><span>الفرح المتوقع</span><span>23 / 7 / 2029</span></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="section-title"><span>إشعار الساعة 12:00 ظهرًا</span></div>
       <div class="btn-row">
-        <button class="btn-primary" onclick="enableNotifications()">🔔 تفعيل إشعار 12 الظهر</button>
-        <button class="btn-secondary" onclick="testNotification()">تجربة الإشعار</button>
+        <button class="btn" type="button" onclick="enableDailyReminder()">تفعيل إشعار 12:00 الظهر</button>
+        <button class="btn" type="button" onclick="previewNoonMessage()">معاينة رسالة اليوم</button>
       </div>
-    </div>
+    </section>
 
-    <!-- Live Counters -->
-    <div class="card">
-      <h2>⏳ عدادات حكايتنا</h2>
-
-      <div class="counter-title">الباقي على يوم فرحنا (23/7/2029) 💍</div>
-      <div class="counter-grid" id="weddingCountdown"></div>
-      <div class="progress-wrap"><div class="progress-bar" id="weddingProgress"></div></div>
-      <div style="text-align:center;font-size:12px;color:var(--muted);margin-top:4px;" id="progressText"></div>
-
-      <div class="counter-title" style="margin-top:16px;">مضى على قراية الفاتحة (23/7/2026) 🤍</div>
-      <div class="counter-grid" id="fatihaCounter"></div>
-
-      <div class="counter-title" style="margin-top:16px;">مضى على خطوبتنا (6/9/2026) 💖</div>
-      <div class="counter-grid" id="engagementCounter"></div>
-    </div>
-
-    <!-- Timeline -->
-    <div class="card">
-      <h2>🗓️ تايم لاين ذكرياتنا</h2>
-      <div class="timeline">
-        <div class="tl-item"><div class="tl-date">13 / 6 / 2026</div><div class="tl-title">أول مكالمة لوالدك 📞</div></div>
-        <div class="tl-item"><div class="tl-date">20 / 6 / 2026</div><div class="tl-title">أول زيارة لبيتكم 🏡</div></div>
-        <div class="tl-item"><div class="tl-date">16 / 7 / 2026</div><div class="tl-title">أول مكالمة من أبويا لأبوكي 🤝</div></div>
-        <div class="tl-item"><div class="tl-date">23 / 7 / 2026</div><div class="tl-title">قراية الفاتحة 🤍✨</div></div>
-        <div class="tl-item"><div class="tl-date">6 / 9 / 2026</div><div class="tl-title">خطوبتنا 💍❤️</div></div>
-        <div class="tl-item"><div class="tl-date">23 / 7 / 2029</div><div class="tl-title">فرحنا بإذن الله 👑🎉</div></div>
-      </div>
-    </div>
-
-    <!-- Open When -->
-    <div class="card">
-      <h2>🎁 افتحي لما...</h2>
-      <div class="open-grid">
-        <button class="open-btn" onclick="openModal('لما تشتاقيلي', 'أنا دايمًا جنبك وفي قلبك حتى لو بيننا مسافات. غمضي عينيكي وافتكري ضحكتنا سوا يا شوشتي، وقريب أوي هنبقى في بيت واحد.')">لما تشتاقيلي 🥺</button>
-        <button class="open-btn" onclick="openModal('لما تزعلي مني', 'حقك عليا يا قلبي، أنا مقدرش على زعلك لحظة واحدة. أنتي أغلى حاجة في حياتي، ومفيش حاجة في الدنيا تستاهل دمعه من عينيكي الحلوة.')">لما تزعلي مني 😔</button>
-        <button class="open-btn" onclick="openModal('لما تتعبي', 'ربنا يريح بالك ويقويكي يا بنوتي. خدي نفس عميق وريحي نفسك، أنا فخور بيكي دايمًا ومعاكي في كل خطوة.')">لما تتعبي 🤍</button>
-        <button class="open-btn" onclick="openModal('لما تفرحي', 'يا رب دايمًا فرحانة ومبسوطة يا قمري! ضحكتك هي سبب سعادتي وأحلى حاجة في دنيتي.')">لما تفرحي ✨</button>
-      </div>
-    </div>
-
-    <!-- Wish List -->
-    <div class="card">
-      <h2>🌟 قائمة أحلامنا وأمانينا</h2>
-      <div class="input-group">
-        <input type="text" id="wishInput" placeholder="اكتبي حلم أو مكان نفسنا نروحه..." />
-        <button class="btn-primary" style="flex:0 0 auto;" onclick="addWish()">إضافة</button>
-      </div>
-      <div id="wishList"></div>
-    </div>
-
-    <!-- Memories Album -->
-    <div class="card">
-      <h2>📸 ألبوم ذكرياتنا</h2>
-      <div class="input-group">
-        <input type="text" id="memTitle" placeholder="عنوان الذكرى..." />
-        <input type="date" id="memDate" />
-        <textarea id="memNote" rows="2" placeholder="احكيلي إيه اللي حصل في اليوم ده..."></textarea>
-        <button class="btn-primary" onclick="addMemory()">حفظ الذكرى</button>
-      </div>
-      <div id="memoryList"></div>
-    </div>
-  </div>
-
-  <!-- Modal -->
-  <div class="modal-bg" id="modalBg" onclick="closeModal()">
-    <div class="modal-card" onclick="event.stopPropagation()">
-      <h3 id="modalTitle"></h3>
-      <p id="modalBody"></p>
-      <button class="btn-primary" onclick="closeModal()">بحبك ♥</button>
-    </div>
-  </div>
+    <section class="card">
+      <div class="section-title"><span>أماني وذكريات 2027</span></div>
+      <input class="note-input" id="note-input" type="text" placeholder="اكتبي أمنية أو ذكرى لـ 2027..." />
+      <button class="btn" style="width:100%;" type="button" onclick="addNote()">حفظ في القائمة</button>
+      <ul class="notes-list" id="notes-list"></ul>
+    </section>
+  </main>
 
   <script>
-    // Floating hearts background
-    const bg = document.getElementById('floatingBg');
-    const symbols = ['♥', '💖', '✨', '🌸', '🤍'];
-    for (let i = 0; i < 22; i++) {
-      const el = document.createElement('div');
-      el.className = 'float-item';
-      el.textContent = symbols[i % symbols.length];
-      el.style.left = Math.random() * 100 + '%';
-      el.style.animationDuration = (8 + Math.random() * 10) + 's';
-      el.style.animationDelay = (Math.random() * 10) + 's';
-      el.style.fontSize = (14 + Math.random() * 16) + 'px';
-      bg.appendChild(el);
-    }
-
-    // Nicknames ticker
-    const nicknames = [
-      'ام عدي', 'ام حور', 'شوشتي', 'شهودتي', 'بنوتي',
-      'بطتي', 'موزتي', 'كوتي', 'حبيبتي', 'حياتي',
-      'دنيتي', 'قلبي', 'روحي', 'عمري', 'قمري'
+    const nicknames = ["شوشتي", "شهدوتي", "أم عدي", "أم حور", "ست البنات"];
+    const noonMessages = [
+      "الساعة 12:00 الظهر: 2027 أول سنة نبدأها وإحنا مخطوبين، ووجودك هو أحلى رزق.",
+      "الساعة 12:00 الظهر: يا شوشتي، كل يوم بيقربنا خطوة من 23/7/2029.",
+      "الساعة 12:00 الظهر: ضحكتك في 2027 هي العنوان اللي نفسي يكمل العمر كله."
     ];
+
     let nickIdx = 0;
-    const nickEl = document.getElementById('nicknameText');
+    const nickEl = document.getElementById("gate-nickname");
     setInterval(() => {
-      nickEl.style.opacity = 0;
-      nickEl.style.transform = 'translateY(-6px)';
-      setTimeout(() => {
-        nickIdx = (nickIdx + 1) % nicknames.length;
-        nickEl.textContent = nicknames[nickIdx];
-        nickEl.style.opacity = 1;
-        nickEl.style.transform = 'translateY(0)';
-      }, 300);
-    }, 2000);
+      nickIdx = (nickIdx + 1) % nicknames.length;
+      nickEl.textContent = nicknames[nickIdx];
+    }, 1800);
 
-    // 30 Daily Romantic Messages
-    const dailyMessages = [
-      'صباح الخير يا شوشتي، يومك النهاردة أحلى عشان أنتي فيه ☀️❤️',
-      'كل يوم بيعدي عليا بحبك فيه أكتر من اليوم اللي قبله يا شهودتي 🤍',
-      'يا أم عدي وأم حور، وجودك في حياتي هو أكبر نعمة ربنا رزقني بيها 💍',
-      'مهما كان يومك صعب، افتكري إن في واحد بيحبك ومستني يشوف ضحكتك يا قمري ✨',
-      'أنتي مش بس خطيبتي، أنتي بنوتي وصحبتي وكل دنيتي يا حبيبتي 🌸',
-      'ضحكتك بتصلح مزاجي وتنسيّني أي تعب يا موزتي 💖',
-      'ربنا يخليكي ليا وما يحرمنيش من صوتك اللي بيرد فيا الروح يا روحي 🤍',
-      'أنا محظوظ إنك اخترتيني أكون شريك حياتك يا قلبي 👑',
-      'كل ثانية بتعدي بنقرب فيها من بيتنا وحلمنا سوا يا عمري 🏡',
-      'أنتي أحلى صدفة وأجمل قرار في حياتي يا بطتي 🌹',
-      'خدي بالك من نفسك النهاردة يا كوتي، أنتي أغلى ما أملك 💕',
-      'يا شهد أيامي، اسمك لوحده بيجيب لي السعادة 🍯❤️',
-      'وحشتيني أوي من دلوقتي ولحد ما أشوفك يا حياتي 🥺',
-      'وجودك جنبي بيخليني أحس إن الدنيا كلها أمان يا دنيتي 🤍',
-      'ربنا يجمعنا على خير وفي أقرب وقت يا شوشتي الحلوة 💍'
-    ];
+    const gate = document.getElementById("royal-gate");
+    document.getElementById("enter-btn").addEventListener("click", () => {
+      gate.classList.add("hidden");
+    });
+    function openGate() { gate.classList.remove("hidden"); }
 
-    function getTodayMessage() {
-      const start = new Date('2026-07-23T00:00:00');
+    function updateCountdowns() {
       const now = new Date();
-      const diffDays = Math.floor((now - start) / (1000 * 60 * 60 * 24));
-      const idx = ((diffDays % dailyMessages.length) + dailyMessages.length) % dailyMessages.length;
-      return dailyMessages[idx];
+      const y2027 = new Date(2027, 0, 1, 0, 0, 0);
+      const wedding = new Date(2029, 6, 23, 0, 0, 0);
+      const d2027 = Math.max(0, Math.ceil((y2027 - now) / 86400000));
+      const dWed = Math.max(0, Math.ceil((wedding - now) / 86400000));
+      document.getElementById("cd-2027").textContent = d2027;
+      document.getElementById("cd-wedding").textContent = dWed;
     }
-    document.getElementById('dailyMessage').textContent = getTodayMessage();
+    updateCountdowns();
 
-    // Notifications at 12:00 PM
-    function enableNotifications() {
-      if (!('Notification' in window)) {
-        alert('المتصفح لا يدعم الإشعارات المباشرة، لكن ستجدين الرسالة اليومية داخل التطبيق.');
+    function previewNoonMessage() {
+      const dayIndex = new Date().getDate() % noonMessages.length;
+      document.getElementById("daily-message").textContent = noonMessages[dayIndex];
+    }
+    previewNoonMessage();
+
+    async function enableDailyReminder() {
+      if (!("Notification" in window)) {
+        alert("المتصفح ده لا يدعم الإشعارات المباشرة؛ أضيفي التطبيق للشاشة الرئيسية.");
         return;
       }
-      Notification.requestPermission().then(perm => {
-        if (perm === 'granted') {
-          alert('تم تفعيل إشعارات الحب اليومية بنجاح يا شهد ❤️');
-          scheduleNoonNotification();
-        }
-      });
-    }
-    function testNotification() {
-      const msg = getTodayMessage();
-      if ('Notification' in window && Notification.permission === 'granted') {
-        new Notification('رسالة لـ شهد ❤️', { body: msg, icon: './icon.svg' });
-      } else {
-        openModal('رسالة لـ شهد ❤️', msg);
+      const perm = await Notification.requestPermission();
+      if (perm === "granted") {
+        localStorage.setItem("shahd_noon_enabled", "1");
+        new Notification("عالم شهد • 2027", {
+          body: noonMessages[new Date().getDate() % noonMessages.length]
+        });
       }
     }
-    function scheduleNoonNotification() {
-      setInterval(() => {
-        const now = new Date();
-        const key = 'notif_sent_' + now.toDateString();
-        if (now.getHours() === 12 && now.getMinutes() === 0 && !localStorage.getItem(key)) {
-          localStorage.setItem(key, '1');
-          if ('Notification' in window && Notification.permission === 'granted') {
-            new Notification('رسالة الساعة 12 لـ شهد ❤️', { body: getTodayMessage(), icon: './icon.svg' });
-          }
-        }
-      }, 30000);
-    }
 
-    // Live Counters
-    function renderCounter(containerId, diffMs) {
-      const totalSec = Math.max(0, Math.floor(diffMs / 1000));
-      const days = Math.floor(totalSec / 86400);
-      const hours = Math.floor((totalSec % 86400) / 3600);
-      const mins = Math.floor((totalSec % 3600) / 60);
-      const secs = totalSec % 60;
-      document.getElementById(containerId).innerHTML = `
-        <div class="time-box"><div class="time-val">${days}</div><div class="time-lbl">يوم</div></div>
-        <div class="time-box"><div class="time-val">${hours}</div><div class="time-lbl">ساعة</div></div>
-        <div class="time-box"><div class="time-val">${mins}</div><div class="time-lbl">دقيقة</div></div>
-        <div class="time-box"><div class="time-val">${secs}</div><div class="time-lbl">ثانية</div></div>
-      `;
+    const NOTES_KEY = "shahd_2027_notes";
+    function renderNotes() {
+      const list = document.getElementById("notes-list");
+      const items = JSON.parse(localStorage.getItem(NOTES_KEY) || "[]");
+      list.innerHTML = items.map(t => `<li>${t.replace(/</g, "&lt;")}</li>`).join("");
     }
+    function addNote() {
+      const input = document.getElementById("note-input");
+      const val = input.value.trim();
+      if (!val) return;
+      const items = JSON.parse(localStorage.getItem(NOTES_KEY) || "[]");
+      items.unshift(val);
+      localStorage.setItem(NOTES_KEY, JSON.stringify(items));
+      input.value = "";
+      renderNotes();
+    }
+    renderNotes();
 
-    const fatihaDate = new Date('2026-07-23T00:00:00');
-    const engagementDate = new Date('2026-09-06T00:00:00');
-    const weddingDate = new Date('2029-07-23T00:00:00');
-
-    function updateAllCounters() {
-      const now = new Date();
-      renderCounter('weddingCountdown', weddingDate - now);
-      renderCounter('fatihaCounter', now - fatihaDate);
-      renderCounter('engagementCounter', now - engagementDate);
-
-      const total = weddingDate - fatihaDate;
-      const elapsed = Math.min(Math.max(0, now - fatihaDate), total);
-      const pct = ((elapsed / total) * 100).toFixed(2);
-      document.getElementById('weddingProgress').style.width = pct + '%';
-      document.getElementById('progressText').textContent = `أنجزنا ${pct}% من مشوارنا لحد الفرح 💍`;
-    }
-    updateAllCounters();
-    setInterval(updateAllCounters, 1000);
-
-    // Modal
-    function openModal(title, body) {
-      document.getElementById('modalTitle').textContent = title;
-      document.getElementById('modalBody').textContent = body;
-      document.getElementById('modalBg').classList.add('show');
-    }
-    function closeModal() {
-      document.getElementById('modalBg').classList.remove('show');
-    }
-
-    // Local Storage Sync (with easy cloud upgrade hooks)
-    let wishes = JSON.parse(localStorage.getItem('shahd_wishes') || '[]');
-    let memories = JSON.parse(localStorage.getItem('shahd_memories') || '[]');
-
-    function renderWishes() {
-      const el = document.getElementById('wishList');
-      if (!wishes.length) {
-        el.innerHTML = '<div style="text-align:center;color:var(--muted);font-size:13px;">لسه مفيش أماني مضافة، ابدئي بأول حلم ✨</div>';
-        return;
-      }
-      el.innerHTML = wishes.map((w, i) => `
-        <div class="list-item ${w.done ? 'done' : ''}">
-          <span class="item-text">${w.text}</span>
-          <div class="item-actions">
-            <button class="icon-btn" onclick="toggleWish(${i})">${w.done ? '↩️' : '✅'}</button>
-            <button class="icon-btn" onclick="deleteWish(${i})">🗑️</button>
-          </div>
-        </div>
-      `).join('');
-    }
-    function addWish() {
-      const inp = document.getElementById('wishInput');
-      const text = inp.value.trim();
-      if (!text) return;
-      wishes.unshift({ text, done: false });
-      localStorage.setItem('shahd_wishes', JSON.stringify(wishes));
-      inp.value = '';
-      renderWishes();
-    }
-    function toggleWish(i) {
-      wishes[i].done = !wishes[i].done;
-      localStorage.setItem('shahd_wishes', JSON.stringify(wishes));
-      renderWishes();
-    }
-    function deleteWish(i) {
-      wishes.splice(i, 1);
-      localStorage.setItem('shahd_wishes', JSON.stringify(wishes));
-      renderWishes();
-    }
-
-    function renderMemories() {
-      const el = document.getElementById('memoryList');
-      if (!memories.length) {
-        el.innerHTML = '<div style="text-align:center;color:var(--muted);font-size:13px;">سجلي أول ذكرى حلوة بينكم هنا 💖</div>';
-        return;
-      }
-      el.innerHTML = memories.map((m, i) => `
-        <div class="list-item" style="flex-direction:column;align-items:stretch;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="color:var(--accent2);">${m.title}</strong>
-            <button class="icon-btn" onclick="deleteMemory(${i})">🗑️</button>
-          </div>
-          <div style="font-size:11px;color:var(--muted);margin:2px 0;">${m.date || ''}</div>
-          <div style="font-size:13px;line-height:1.6;">${m.note || ''}</div>
-        </div>
-      `).join('');
-    }
-    function addMemory() {
-      const title = document.getElementById('memTitle').value.trim();
-      const date = document.getElementById('memDate').value;
-      const note = document.getElementById('memNote').value.trim();
-      if (!title) return;
-      memories.unshift({ title, date, note });
-      localStorage.setItem('shahd_memories', JSON.stringify(memories));
-      document.getElementById('memTitle').value = '';
-      document.getElementById('memDate').value = '';
-      document.getElementById('memNote').value = '';
-      renderMemories();
-    }
-    function deleteMemory(i) {
-      memories.splice(i, 1);
-      localStorage.setItem('shahd_memories', JSON.stringify(memories));
-      renderMemories();
-    }
-
-    renderWishes();
-    renderMemories();
-
-    // Register Service Worker for PWA
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
   </script>
 </body>
