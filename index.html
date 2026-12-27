@@ -155,7 +155,7 @@
       text-align: center;
       font-size: 14px;
       color: var(--rose-soft);
-      line-height: 1.7;
+      line-height: 1.75;
     }
 
     /* Nasheed Card */
@@ -328,10 +328,21 @@
     <div class="tab-pane active" id="tab-home">
       <div class="card">
         <div class="mood-grid">
-          <button class="mood-btn" id="btnSad" onclick="setMood('sad')">لما أكون متضايقة 😔</button>
-          <button class="mood-btn active" id="btnMiss" onclick="setMood('miss')">دوسي هنا لما أوحشك 🥺</button>
+          <button class="mood-btn" id="btnSad" type="button" onclick="setMood('sad')">لما أكون متضايقة 😔</button>
+          <button class="mood-btn active" id="btnMiss" type="button" onclick="setMood('miss')">دوسي هنا لما أوحشك 🥺</button>
         </div>
-        <div class="quote-box" id="moodQuote">غمضي عينك ثانية يا بنوتي.. أنا دايمًا جنبك وبحبك قد الدنيا كلها 🌸❤️</div>
+        <div class="quote-box" id="moodQuote"></div>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn-gold" type="button" onclick="nextMoodQuote()">🎲 رسالة تانية</button>
+          <button class="btn-dark" type="button" onclick="copyMoodQuote()">📋 نسخ</button>
+        </div>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);">
+          <div style="font-size:12.5px;color:var(--gold);font-weight:700;margin-bottom:6px;">➕ أضيفي رسالة جديدة للمزاج الحالي</div>
+          <div style="display:flex;gap:8px;">
+            <input id="newMoodInput" style="margin:0;" placeholder="اكتبي رسالة جديدة هنا" />
+            <button class="btn-dark" type="button" style="flex:0 0 82px;" onclick="addMoodQuote()">حفظ</button>
+          </div>
+        </div>
       </div>
 
       <!-- كارت الأنشودة -->
@@ -348,19 +359,19 @@
 
         <div class="nasheed-drawer" id="nasheedDrawer">
           <div class="nasheed-note">
-            يا أم عدي.. كلمات: عماد عيد • إنشاد وألحان: د. محمد مغاوري 🤍✨
+            يا أم عدي كلمات عماد عيد إنشاد وألحان د محمد مغاوري 🤍✨
           </div>
 
           <div class="nasheed-embed-wrap" id="nasheedEmbedWrap"></div>
 
           <div class="nasheed-lyrics">
-            بُشراكِ اليومَ أيا عُمري .. فالآنَ تحقَّقَ ما رُمْـنـا<br />
-            بـحـلالِ اللّٰهِ تـجَـمَّـعـنـا .. ولأجلهِ كُنَّا قد صُـمْنـا<br />
-            يا سَكَنَ النفسِ ومَأْمَنَها .. قَرِّي عينًا، قد أَكمْلَنا نِصفَ الدينِ
+            بشراك اليوم أيا عمري فالآن تحقق ما رمنا<br />
+            بحلال الله تجمعنا ولأجله كنا قد صمنا<br />
+            يا سكن النفس ومأمنها قري عينا قد أكملنا نصف الدين
           </div>
 
           <div class="btn-row" style="margin-top:10px;">
-            <a class="btn-gold nasheed-link" href="https://youtu.be/Xn4IdApc2CY?si=QTN-Tryw-nJe4bhC" target="_blank" rel="noopener noreferrer">
+            <a class="btn-gold nasheed-link" href="http://www.youtube.com/watch?v=Xn4IdApc2CY" target="_blank" rel="noopener noreferrer">
               🎧 فتح على YouTube
             </a>
             <button class="btn-dark" type="button" onclick="copyNasheedLink()">📋 نسخ اللينك</button>
@@ -417,14 +428,25 @@
       </div>
     </div>
 
-    <!-- برطمان -->
+    <!-- برطمان الرسائل الرومانسية -->
     <div class="tab-pane" id="tab-jar">
       <div class="card">
-        <div class="card-head"><span>🫙 برطمان الدعوات والذكريات</span></div>
-        <input id="jarTitle" placeholder="عنوان الذكرى أو الدعوة..." />
-        <textarea id="jarNote" rows="2" placeholder="اكتبي حاجة حلوة حصلت بيننا..."></textarea>
-        <button class="btn-gold" style="width:100%;" onclick="addJar()">حفظ في البرطمان</button>
-        <div id="jarList" style="margin-top:10px;"></div>
+        <div class="card-head">
+          <span>🫙 برطمان الرسائل الرومانسية</span>
+          <span id="jarCountLabel"></span>
+        </div>
+        <div class="quote-box" id="jarDrawnCard" style="margin-bottom:10px;"></div>
+        <div class="btn-row" style="margin-bottom:12px;">
+          <button class="btn-gold" type="button" onclick="drawJarMessage()">🎲 اسحبي رسالة</button>
+          <button class="btn-dark" type="button" onclick="copyJarMessage()">📋 نسخ</button>
+        </div>
+        <div style="border-top:1px dashed var(--border);padding-top:10px;">
+          <div style="font-size:12.5px;color:var(--gold);font-weight:700;margin-bottom:6px;">➕ أضيفي رسالة جديدة للبرطمان</div>
+          <input id="jarTagInput" placeholder="اللقب اختياري مثل يا أم عدي" />
+          <textarea id="jarTextInput" rows="2" placeholder="اكتبي رسالة رومانسية جديدة"></textarea>
+          <input id="jarNoteInput" placeholder="تفصيل صغير اختياري مثل 2027 سوا" />
+          <button class="btn-dark" type="button" style="width:100%;" onclick="addLoveJarMessage()">حفظ في البرطمان</button>
+        </div>
       </div>
     </div>
 
@@ -433,7 +455,7 @@
       <div class="card">
         <div class="card-head"><span>✨ أحلامنا في 2027 وبعدها</span></div>
         <div style="display:flex;gap:8px;">
-          <input id="wishInput" style="margin:0;" placeholder="حلم جديد..." />
+          <input id="wishInput" style="margin:0;" placeholder="حلم جديد" />
           <button class="btn-gold" style="flex:0 0 80px;" onclick="addWish()">إضافة</button>
         </div>
         <div id="wishList" style="margin-top:10px;"></div>
@@ -445,7 +467,7 @@
       <div class="card">
         <div class="card-head"><span>💌 رسائل سريعة</span></div>
         <p style="font-size:14px;line-height:1.8;color:var(--rose-soft);">
-          تم ربط أنشودة «بشراكي اليوم أيا عمري» بالرابط المباشر على يوتيوب، ويمكنك فتحها أو نسخ اللينك من داخل الكارت.
+          تم ربط أنشودة بشراكي اليوم أيا عمري بالرابط المباشر على يوتيوب ويمكنك فتحها أو نسخ اللينك من داخل الكارت.
         </p>
       </div>
     </div>
@@ -477,16 +499,103 @@
       document.querySelector(`.nav-btn[data-tab="${tab}"]`).classList.add('active');
     }
 
-    function setMood(mode) {
-      document.getElementById('btnSad').classList.toggle('active', mode === 'sad');
-      document.getElementById('btnMiss').classList.toggle('active', mode === 'miss');
-      document.getElementById('moodQuote').textContent = mode === 'sad'
-        ? 'حقك عليا يا قلبي.. خدي نفس عميق وافتكري إن مفيش حاجة تستاهل زعلك وأنا جنبك 🤍'
-        : 'غمضي عينك ثانية يا بنوتي.. أنا دايمًا جنبك وبحبك قد الدنيا كلها 🌸❤️';
+    /* Mood Messages */
+    const DEFAULT_MOOD_BANK = {
+      sad: [
+        'حقك عليا يا قلبي وخدي نفس عميق وافتكري إن مفيش حاجة تستاهل زعلك وأنا جنبك',
+        'يا شوشتي أنا عارف إنك تعبتي أو اتضايقتي بس أنا مش هسيبك تشيلي الهم لوحدك',
+        'ابتسمي ثانية واحدة بس عشان خاطري الدنيا كلها تهون إلا دموعك يا بنوتي',
+        'لو حد زعلك أو ضغط عليكي قولي لي وأنا أقف في ضهرك في أي وقت',
+        'خدي بريك صغير واشربي حاجة دافية وبكرة أحلى بإذن الله يا أم عدي',
+        'أنا مقدر كل حاجة بتعمليها وبتحسي بيها ووجودك لوحده كفاية عندي',
+        'متقفليش على نفسك واحكيلي حتى لو كلام ملوش ترتيب أنا بسمعك بحب',
+        'يا شهودتي إنتي أقوى مما تتخيلي بس مش لازم تفضلي قوية طول الوقت',
+        'ربنا يريح قلبك ويشيل أي ضيق من صدرك ويجعل أيامنا الجاية أهدى وأجمل',
+        'مفيش زعل بيننا يطول أنا بحبك أكتر من أي خصام أو سوء تفاهم',
+        'سيبي الموضوع ده عليا النهاردة وركزي بس في راحتك يا قمري',
+        'أي ضغط هيعدي ومفيش حاجة بتفضل على حالها طول ما إحنا مع بعض',
+        'يا روحي دموعك غالية عندي أوي ومش بحب أشوفها حتى لو في خيالي',
+        'احكيلي اللي مضايقك خطوة بخطوة وأنا ههونها عليكي بكلامي ووجودي',
+        'ربنا يطمن قلبك ويكتب لك راحة بال متتقطعش يا حياتي',
+        'أنا مش زعلان منك ولا متأخر عليكي أنا دايمًا في صفك يا دنيتي',
+        'قفلي على أي كلام سلبي دلوقتي وافتكري إن في حد بيحبك بصدق',
+        'يا أم حور المستقبل إنتي تستاهلي الفرحة مش الهم خالص',
+        'خدي وقتك في الزعل بس متطوليش عشان قلبك الحلو ميتعبش',
+        'مهما كان السبب أنا جنبك ومش هسيبك لوحدك لحظة'
+      ],
+      miss: [
+        'غمضي عينك ثانية يا بنوتي أنا دايمًا جنبك وبحبك قد الدنيا كلها',
+        'وحشتيني بطريقة متتوصفش ونفسي الوقت يجري وأشوفك قدامي',
+        'تصدقي إنك جيتي في بالي في نفس اللحظة اللي فتحت فيها التطبيق يا روحي',
+        'يا أم عدي المسافات مش بتقلل من غلاوتك ده بتزود شوقي ليكي أكتر',
+        'أحلى حاجة في يومي إني أفتكر ضحكتك وأطمن إنك بخير يا قمري',
+        'لو ينفع أبعتلك حضن في رسالة كنت بعتهولك دلوقتي حالا',
+        'داخلين على 2027 وأنا أكتر حاجة مستنيها إني أكون معاكِ في كل تفصيلة',
+        'يا حياتي صوتك لوحده بيعدل مزاجي وبيقفل أي دوشة في دماغي',
+        'كل يوم بيعدي وأنا بحمد ربنا إنك نصيبي وحبيبتي',
+        'خلي بالك من نفسك عشان إنتي أغلى أمانة في قلبي يا شهودتي',
+        'شوقي ليكي بيكبر كل ساعة كأنه أول مرة أشوفك فيها',
+        'يا شوشتي مفيش مكان في يومي مش واخدة فيه نصيب من تفكيري',
+        'نفسي نقعد سوا من غير استعجال ونحكي في كل حاجة فاتت',
+        'يا دنيتي وجودك في حياتي هو أكتر حاجة بتخلي قلبي مطمن',
+        'كل ما أسمع أنشودة بشراكي اليوم أيا عمري بتخيل يوم فرحنا سوا',
+        'يا قلبي إنتي مش بس وحشاني إنتي محتاجك جنبي دلوقتي',
+        'ربنا يجمعنا في بيت واحد قريب ونعوض كل لحظة بعد',
+        'يا أم عدي ضحكتك لسه محفورة في بالي ومش بتروح',
+        'أنا مستني اللحظة اللي أقولك فيها إنتي بقيتي مراتي رسمي',
+        'خدي بالك من قلبك عشان قلبي ساكن فيه يا روحي'
+      ]
+    };
+
+    const MOOD_STORAGE_KEY = 'shahd_mood_bank_v1';
+    let moodBank = JSON.parse(localStorage.getItem(MOOD_STORAGE_KEY) || 'null');
+    if (!moodBank || !Array.isArray(moodBank.sad) || !Array.isArray(moodBank.miss)) {
+      moodBank = { sad: [...DEFAULT_MOOD_BANK.sad], miss: [...DEFAULT_MOOD_BANK.miss] };
+      localStorage.setItem(MOOD_STORAGE_KEY, JSON.stringify(moodBank));
     }
 
+    let currentMood = 'miss';
+    let lastMoodIdx = { sad: -1, miss: -1 };
+
+    function setMood(mode) {
+      currentMood = mode;
+      document.getElementById('btnSad').classList.toggle('active', mode === 'sad');
+      document.getElementById('btnMiss').classList.toggle('active', mode === 'miss');
+      nextMoodQuote();
+    }
+
+    function nextMoodQuote() {
+      const arr = moodBank[currentMood] || [];
+      if (!arr.length) return;
+      let idx = Math.floor(Math.random() * arr.length);
+      if (arr.length > 1 && idx === lastMoodIdx[currentMood]) {
+        idx = (idx + 1) % arr.length;
+      }
+      lastMoodIdx[currentMood] = idx;
+      document.getElementById('moodQuote').textContent = arr[idx];
+    }
+
+    function addMoodQuote() {
+      const inp = document.getElementById('newMoodInput');
+      const txt = (inp?.value || '').trim();
+      if (!txt) return;
+      moodBank[currentMood].unshift(txt);
+      localStorage.setItem(MOOD_STORAGE_KEY, JSON.stringify(moodBank));
+      inp.value = '';
+      lastMoodIdx[currentMood] = 0;
+      document.getElementById('moodQuote').textContent = txt;
+    }
+
+    function copyMoodQuote() {
+      const txt = document.getElementById('moodQuote')?.textContent || '';
+      if (txt && navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+    }
+
+    nextMoodQuote();
+
+    /* Nasheed Card */
     const NASHEED_VIDEO_ID = 'Xn4IdApc2CY';
-    const NASHEED_URL = 'https://youtu.be/Xn4IdApc2CY?si=QTN-Tryw-nJe4bhC';
+    const NASHEED_URL = 'http://www.youtube.com/watch?v=Xn4IdApc2CY';
     let nasheedLoaded = false;
 
     function mountNasheedIframe(autoplay = false) {
@@ -522,20 +631,42 @@
     }
 
     function copyNasheedLink() {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(NASHEED_URL).catch(() => {});
-      }
+      if (navigator.clipboard) navigator.clipboard.writeText(NASHEED_URL).catch(() => {});
       document.getElementById('nasheedStatus').textContent = 'تم نسخ لينك الأنشودة ✓';
     }
 
-    const messages = [
-      'افتكري دايمًا إن فيه واحد بيحبك من قلبه ومستني اليوم اللي نكون فيه في بيت واحد يا أم عدي 🤍',
-      'داخلين على 2027 وأنا مش عايز غيرك تفضلي منورة أيامي يا شوشتي ✨',
-      'كل يوم بيقربنا من حلمنا سوا أحلى من اللي قبله يا شهودتي 💖'
+    /* Daily 12 PM Message */
+    const dailyTemplates = [
+      'افتكري دايمًا إن فيه واحد بيحبك من قلبه ومستني اليوم اللي نكون فيه في بيت واحد يا أم عدي',
+      'داخلين على 2027 وأنا مش عايز غيرك تفضلي منورة أيامي يا شوشتي',
+      'كل يوم بيقربنا من حلمنا سوا أحلى من اللي قبله يا شهودتي',
+      'الساعة 12 الظهر ولسه مكانك في قلبي هو الأول والأخير يا حياتي',
+      'يا رب يومك النهاردة يكون خفيف ومليان أخبار حلوة تفرح قلبك',
+      'أجمل دعوة في سجودي إن ربنا يجمعنا على خير ويبارك في بيتنا الجاي',
+      'ضحكتك يا قمري بتفرق في تفاصيل يومي أكتر مما تتخيلي',
+      'أنا فخور بيكي وبكل خطوة بتاخديها كملي وأنا في ضهرك',
+      'لو يومك زحمة افتكري إن في آخره في حد مستني يسمع صوتك بحب',
+      'يا دنيتي وجودك في حياتي خلا للسنين معنى تاني خالص',
+      'ربنا يحفظك ويحرسك من كل سوء ويجعل 2027 بداية فرحتنا الكبيرة',
+      'مفيش حاجة في الدنيا بتنافس حبك جوايا يا روحي'
     ];
+
+    function getDayOfYear(date) {
+      const start = new Date(date.getFullYear(), 0, 0);
+      const diff = (date - start) + ((start.getTimezoneOffset() - date.getTimezoneOffset()) * 60 * 1000);
+      return Math.floor(diff / 86400000);
+    }
+
+    function getTodayRomanticMessage() {
+      const now = new Date();
+      const dayNum = getDayOfYear(now);
+      const base = dailyTemplates[dayNum % dailyTemplates.length];
+      return `${base} (رسالة اليوم #${dayNum})`;
+    }
+
     const nowInit = new Date();
     document.getElementById('todayLabel').textContent = nowInit.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
-    document.getElementById('dailyMsg').textContent = messages[nowInit.getDate() % messages.length];
+    document.getElementById('dailyMsg').textContent = getTodayRomanticMessage();
 
     function requestNotif() {
       if (!('Notification' in window)) return alert('المتصفح لا يدعم الإشعارات المباشرة');
@@ -548,6 +679,7 @@
       } else alert(txt);
     }
 
+    /* Counters */
     const start2026 = new Date('2026-01-01T00:00:00');
     const ny2027 = new Date('2027-01-01T00:00:00');
     const fatiha = new Date('2026-07-23T00:00:00');
@@ -580,16 +712,112 @@
     }
     tick(); setInterval(tick, 1000);
 
-    let jar = JSON.parse(localStorage.getItem('shahd_jar_2027') || '[]');
-    let wishes = JSON.parse(localStorage.getItem('shahd_wishes_2027') || '[]');
-    function renderLists() {
-      document.getElementById('jarList').innerHTML = jar.map((x, i) => `<div class="list-row"><div><strong>${x.t}</strong><div style="font-size:12px;color:var(--muted);">${x.n}</div></div><button class="icon-pill" onclick="jar.splice(${i},1);saveLists()">🗑️</button></div>`).join('');
-      document.getElementById('wishList').innerHTML = wishes.map((x, i) => `<div class="list-row"><span>${x}</span><button class="icon-pill" onclick="wishes.splice(${i},1);saveLists()">🗑️</button></div>`).join('');
+    /* Love Jar */
+    const LOVE_JAR_MESSAGES = [
+      { tag: 'يا أم عدي', text: 'وجودك في حياتي هو أحلى حاجة حصلت لي وعايزك تفضلي معايا في كل سنة جاية', note: '2027 سوا' },
+      { tag: 'يا شوشتي', text: 'كل ما بشوف اسمك قلبي بيهدى وبحس إن الدنيا لسه فيها خير', note: 'من القلب' },
+      { tag: 'يا شهودتي', text: 'أنا مستني اليوم اللي نجمع فيه أحلامنا في بيت واحد على خير', note: 'حلمنا' },
+      { tag: 'يا بنوتي', text: 'ضحكتك بتكفي إن أي تعب يروح من غير ما أحس', note: 'راحة بال' },
+      { tag: 'يا قمري', text: 'ربنا يخليكي ليا ويجعل 2027 بداية فرحتنا الكبيرة سوا', note: 'دعوة' },
+      { tag: 'يا روحي', text: 'مهما كبرت مسؤولياتي ومشاغلي بتفضلي إنتي أول وأجمل أولوية', note: 'وعد' },
+      { tag: 'يا حياتي', text: 'وجودك جنبي أمان مفيش زيه ومفيش كلام يوفيكي حقك', note: 'سكينة' },
+      { tag: 'يا قلبي', text: 'أنا محظوظ إنك اخترتيني أكون شريك حياتك وطريقك للجنة', note: 'امتنان' },
+      { tag: 'يا أم عدي', text: 'وجودك في حياتي خلا كل يوم عادي يتحول لذكرى حلوة مش بتتنسي', note: 'ذكرياتنا' },
+      { tag: 'يا شوشتي', text: 'أكتر حاجة بتطمني في الدنيا إني عارف إن آخر اليوم في قلب بيستناني', note: 'أمان' },
+      { tag: 'يا شهودتي', text: 'لو الدنيا كلها اتقفلت وجودك لوحده يفتح لي ألف باب أمل', note: 'أمل' },
+      { tag: 'يا بنوتي', text: 'كل تفصيلة صغيرة بتحكيها بتكبر في عيني وبتخلي حبي ليكي أعمق', note: 'تفاصيل' },
+      { tag: 'يا قمري', text: 'ربنا يكتب لنا في 2027 راحة البال والستر والخطوة اللي تقربنا أكتر', note: '2027' },
+      { tag: 'يا روحي', text: 'أنا مش بس بحبك أنا مرتاح ليكي ومطمن إنك هتبقي أحلى أم لعيالنا', note: 'مستقبلنا' },
+      { tag: 'يا حياتي', text: 'ضحكتك قادرة تمسح أي تعب أو ضغط عدى عليا من الصبح', note: 'فرحة' },
+      { tag: 'يا دنيتي', text: 'مهما كبرنا ومهما الأيام جريت هتفضلي البنت اللي خطفت قلبي من أول مرة', note: 'البداية' },
+      { tag: 'يا قلبي', text: 'أحلى دعوة بقولها في صلاتي إن ربنا يجمعنا في بيت مليان مودة ورحمة', note: 'دعوة' },
+      { tag: 'يا أم عدي', text: 'وجودك في أي مكان بيدي له روح وطعم مختلف تمامًا', note: 'حضورك' },
+      { tag: 'يا شوشتي', text: 'أنا فخور بيكي وبقلبك الطيب وبكل حاجة حلوة فيكي من غير استثناء', note: 'فخر' },
+      { tag: 'يا شهودتي', text: 'لو ينفع أختصر الأمان في كلمة واحدة هقول اسمك من غير تفكير', note: 'سكينة' },
+      { tag: 'يا بنوتي', text: 'كل يوم بيعدي وأنا شايف إن اختياري ليكي كان أصدق قرار في عمري', note: 'اختياري' },
+      { tag: 'يا قمري', text: 'صوتك لحاله بيعرف يهدي دوشة يومي كله في ثواني', note: 'صوتك' },
+      { tag: 'يا روحي', text: 'ربنا يحفظك ويبارك في عمرك ويجعل أيامنا الجاية كلها أفراح', note: 'حفظ' },
+      { tag: 'يا حياتي', text: 'أكتر حاجة بتفرحني إننا بنبني حلمنا خطوة بخطوة وربنا مبارك فيه', note: 'حلمنا' },
+      { tag: 'يا دنيتي', text: 'حتى في سكوتك في حاجة حلوة بتريح القلب وتطمنه', note: 'هدوء' },
+      { tag: 'يا قلبي', text: 'أنا دايمًا في ضهرك وسندك في أي وقت تحتاجه فيه من غير ما تطلبي', note: 'سند' },
+      { tag: 'يا أم عدي', text: 'وجودك جنبي خلاني أستنى بكرة بشغف بدل ما أخاف من زحمة الأيام', note: 'بكرة' },
+      { tag: 'يا شوشتي', text: 'إنتي مش بس خطيبتي إنتي صاحبتي وأقرب حد لقلبي', note: 'صحبة' },
+      { tag: 'يا شهودتي', text: 'ربنا يرزقنا بيت يجمعنا على خير وتكوني فيه دايمًا منورة ومبسوطة', note: 'بيتنا' },
+      { tag: 'يا بنوتي', text: 'كل ما أفتكر إنك نصيبي بحس إن ربنا كرمني فوق ما أستحق', note: 'امتنان' },
+      { tag: 'يا قمري', text: 'حبك جوايا بيكبر في صمت وبيبان في كل تصرف بعمله', note: 'محبة' },
+      { tag: 'يا روحي', text: 'أحلى حاجة في 2026 إنها قربتنا أكتر وخلتنا نبدأ حكايتنا بجد', note: 'حكايتنا' },
+      { tag: 'يا حياتي', text: 'لو زعلتي يوم فأنا أول واحد يتمنى يبدل زعلك بفرحة', note: 'وعد' },
+      { tag: 'يا دنيتي', text: 'نظرتك الحلوة ودعوتك الصادقة هما أكتر حاجتين بيقووني على الدنيا', note: 'قوة' },
+      { tag: 'يا قلبي', text: 'أنا محظوظ بيكي وبعيلتك وبكل لحظة جمعتنا على خير', note: 'نعم' },
+      { tag: 'يا أم حور', text: 'إن شاء الله أيامنا الجاية تكون أهدى وأجمل بكتير', note: 'تفاؤل' },
+      { tag: 'يا شوشتي', text: 'مفيش مسافة تقدر تقلل من شوقي ليكي ولا من مكانتك جوايا', note: 'شوق' },
+      { tag: 'يا شهودتي', text: 'ربنا يجعلنا لبعض ستر وونس وصحبة حلوة في الدنيا وفي الجنة', note: 'الجنة' },
+      { tag: 'يا بنوتي', text: 'كل كلمة حلوة بتقوليها بتفضل ترن في دماغي طول اليوم', note: 'كلامك' },
+      { tag: 'يا قمري', text: 'إنتي الحتة الدافية اللي بترجع لي روحي لما بتعب', note: 'راحة' },
+      { tag: 'يا روحي', text: 'أتمنى في 2027 نعمل ذكريات جديدة تفضل تحكي عنها سنين', note: '2027 سوا' },
+      { tag: 'يا حياتي', text: 'أنا عمري ما ندمت على ثانية استنيتك فيها ولا خطوة خدتها عشانك', note: 'وفاء' },
+      { tag: 'يا دنيتي', text: 'ربنا يديمك نعمة كبيرة في حياتي وما يحرمنيش منك أبدًا', note: 'دعاء' }
+    ];
+
+    const JAR_STORAGE_KEY = 'shahd_love_jar_v1';
+    let jarPool = JSON.parse(localStorage.getItem(JAR_STORAGE_KEY) || 'null');
+    if (!Array.isArray(jarPool) || !jarPool.length) {
+      jarPool = [...LOVE_JAR_MESSAGES];
+      localStorage.setItem(JAR_STORAGE_KEY, JSON.stringify(jarPool));
     }
-    function saveLists() { localStorage.setItem('shahd_jar_2027', JSON.stringify(jar)); localStorage.setItem('shahd_wishes_2027', JSON.stringify(wishes)); renderLists(); }
-    function addJar() { const t = jarTitle.value.trim(); if (!t) return; jar.unshift({ t, n: jarNote.value.trim() }); jarTitle.value = jarNote.value = ''; saveLists(); }
-    function addWish() { const w = wishInput.value.trim(); if (!w) return; wishes.unshift(w); wishInput.value = ''; saveLists(); }
-    renderLists();
+    let lastJarIndex = -1;
+    let currentJarText = '';
+
+    function drawJarMessage() {
+      document.getElementById('jarCountLabel').textContent = `${jarPool.length} رسالة`;
+      if (!jarPool.length) return;
+      let idx = Math.floor(Math.random() * jarPool.length);
+      if (jarPool.length > 1 && idx === lastJarIndex) idx = (idx + 1) % jarPool.length;
+      lastJarIndex = idx;
+      const item = jarPool[idx];
+      currentJarText = item.text;
+      document.getElementById('jarDrawnCard').innerHTML = `
+        <div style="font-size:12px;color:var(--gold);font-weight:700;margin-bottom:6px;">${item.tag} • ${item.note || 'رسالة'}</div>
+        <div style="font-size:15px;line-height:1.9;color:var(--text);">${item.text}</div>
+      `;
+    }
+
+    function addLoveJarMessage() {
+      const tagEl = document.getElementById('jarTagInput');
+      const textEl = document.getElementById('jarTextInput');
+      const noteEl = document.getElementById('jarNoteInput');
+      const text = (textEl?.value || '').trim();
+      if (!text) return;
+      jarPool.unshift({
+        tag: (tagEl?.value || '').trim() || nicknames[nIdx].replace(/[^\u0600-\u06FF\s]/g, '').trim() || 'يا حبيبتي',
+        text,
+        note: (noteEl?.value || '').trim() || 'رسالة جديدة'
+      });
+      localStorage.setItem(JAR_STORAGE_KEY, JSON.stringify(jarPool));
+      if (tagEl) tagEl.value = '';
+      if (textEl) textEl.value = '';
+      if (noteEl) noteEl.value = '';
+      lastJarIndex = 0;
+      currentJarText = text;
+      drawJarMessage();
+    }
+
+    function copyJarMessage() {
+      if (currentJarText && navigator.clipboard) navigator.clipboard.writeText(currentJarText).catch(() => {});
+    }
+
+    drawJarMessage();
+
+    /* Wishes */
+    let wishes = JSON.parse(localStorage.getItem('shahd_wishes_2027') || '[]');
+    function renderWishes() {
+      document.getElementById('wishList').innerHTML = wishes.map((x, i) => `
+        <div class="list-row"><span>${x}</span><button class="icon-pill" onclick="wishes.splice(${i},1);saveWishes()">🗑️</button></div>
+      `).join('');
+    }
+    function saveWishes() { localStorage.setItem('shahd_wishes_2027', JSON.stringify(wishes)); renderWishes(); }
+    function addWish() { const w = wishInput.value.trim(); if (!w) return; wishes.unshift(w); wishInput.value = ''; saveWishes(); }
+    renderWishes();
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
