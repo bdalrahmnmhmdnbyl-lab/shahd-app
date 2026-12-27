@@ -3,343 +3,598 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#3B0914" />
+  <title>عالم شهد | 2027</title>
+  <meta name="theme-color" content="#4a0e24" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="شهد" />
-  <title>شهد • 2027</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --burgundy-dark: #26050C;
-      --burgundy: #4A0E1B;
-      --burgundy-mid: #681427;
-      --burgundy-soft: #8A1E36;
-      --rose-mist: #F6ECEE;
-      --rose-muted: #D8B8C0;
-      --gold: #E7C687;
-      --gold-soft: rgba(231, 198, 135, 0.22);
-      --card-bg: rgba(255, 255, 255, 0.06);
-      --border: rgba(231, 198, 135, 0.28);
+      --burgundy-dark: #240612;
+      --burgundy: #4a0e24;
+      --burgundy-card: rgba(92, 18, 44, 0.72);
+      --rose-soft: #f7dce3;
+      --gold: #f3c677;
+      --gold-dim: rgba(243, 198, 119, 0.35);
+      --border: rgba(243, 198, 119, 0.28);
+      --text: #fff7f9;
+      --muted: #e2bac5;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: radial-gradient(circle at top, #681427 0%, #3B0914 48%, #1E0409 100%);
-      color: var(--rose-mist);
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #6b1534 0%, #340919 55%, #1d040e 100%);
+      color: var(--text);
       min-height: 100vh;
-      overflow-x: hidden;
+      padding-bottom: 86px;
     }
 
-    /* بوابة شهد الملكية */
-    #royal-gate {
+    /* Splash / Welcome Screen */
+    .splash {
       position: fixed;
       inset: 0;
-      z-index: 999;
+      z-index: 50;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      padding: 28px 20px;
       text-align: center;
-      padding: 28px;
-      background:
-        radial-gradient(circle at 50% 25%, rgba(231, 198, 135, 0.14), transparent 55%),
-        linear-gradient(165deg, #2A060E 0%, #4A0E1B 52%, #1D0308 100%);
-      transition: opacity 0.65s ease, visibility 0.65s ease, transform 0.65s ease;
+      background: radial-gradient(circle at 50% 25%, #7c193d 0%, #360a1a 60%, #19030c 100%);
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
-
-    #royal-gate.hidden {
-      opacity: 0;
-      visibility: hidden;
-      transform: scale(1.04);
-      pointer-events: none;
-    }
-
-    .crown-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .splash.hide { opacity: 0; pointer-events: none; transform: scale(1.04); }
+    .badge {
+      background: rgba(243, 198, 119, 0.14);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold);
       padding: 6px 16px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(231, 198, 135, 0.1);
-      color: var(--gold);
-      font-size: 0.85rem;
-      margin-bottom: 18px;
-    }
-
-    .royal-logo {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      border: 1.5px solid var(--gold);
-      background: radial-gradient(circle, rgba(231, 198, 135, 0.18), rgba(38, 5, 12, 0.85));
-      display: grid;
-      place-items: center;
-      font-size: 2.3rem;
-      font-weight: 800;
-      color: var(--gold);
-      box-shadow: 0 0 36px rgba(231, 198, 135, 0.25);
-      animation: pulseGlow 2.8s ease-in-out infinite;
-      margin-bottom: 20px;
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 24px rgba(231, 198, 135, 0.2); transform: scale(1); }
-      50% { box-shadow: 0 0 46px rgba(231, 198, 135, 0.42); transform: scale(1.03); }
-    }
-
-    .gate-title { font-size: 2rem; color: var(--rose-mist); margin-bottom: 8px; }
-    .gate-nickname { font-size: 1.1rem; font-weight: 700; color: var(--gold); min-height: 1.6em; margin-bottom: 14px; }
-    .gate-sub { max-width: 360px; color: var(--rose-muted); font-size: 0.96rem; line-height: 1.7; margin-bottom: 28px; }
-
-    .enter-btn {
-      border: 1px solid var(--gold);
-      background: linear-gradient(135deg, #E7C687 0%, #C79B52 100%);
-      color: #2B060F;
-      font-family: inherit;
+      font-size: 13px;
       font-weight: 700;
-      font-size: 1.05rem;
-      padding: 14px 36px;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      margin-bottom: 24px;
     }
-
-    .app { max-width: 540px; margin: 0 auto; padding: 24px 18px 64px; }
-
-    .hero {
-      background: linear-gradient(145deg, rgba(104, 20, 39, 0.72), rgba(38, 5, 12, 0.88));
+    .crest-wrap { position: relative; margin-bottom: 22px; }
+    .crown { font-size: 34px; display: block; margin-bottom: -10px; filter: drop-shadow(0 4px 12px rgba(243,198,119,0.45)); }
+    .crest {
+      width: 148px; height: 148px; border-radius: 50%;
+      background: linear-gradient(145deg, #5d122d, #2b0614);
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 0 38px rgba(243, 198, 119, 0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Amiri', serif; font-size: 56px; color: var(--gold);
+    }
+    .splash h1 { font-size: 30px; font-weight: 800; margin-bottom: 8px; }
+    .splash p { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+    .nick-pill {
+      background: rgba(255,255,255,0.1);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px 20px;
-      text-align: center;
-      margin-bottom: 16px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
-    }
-
-    .year-pill {
-      display: inline-block;
-      background: var(--gold-soft);
       color: var(--gold);
-      border: 1px solid var(--border);
-      padding: 4px 14px;
+      padding: 8px 24px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-weight: 800;
+      font-size: 18px;
+      margin-bottom: 28px;
+      min-width: 150px;
+    }
+    .enter-btn {
+      background: linear-gradient(135deg, var(--gold), #d89b3c);
+      color: #290714;
+      border: none;
+      border-radius: 16px;
+      padding: 13px 34px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(243, 198, 119, 0.28);
+    }
+
+    /* Main Shell */
+    .app { max-width: 540px; margin: 0 auto; padding: 14px 14px 20px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
       margin-bottom: 12px;
     }
-
-    h1 { font-size: 1.75rem; margin-bottom: 6px; }
-    .sub { color: var(--rose-muted); font-size: 0.94rem; line-height: 1.65; }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    .topbar-title { text-align: center; flex: 1; }
+    .topbar-title h2 { font-size: 20px; font-weight: 800; color: var(--gold); }
+    .topbar-title span { font-size: 12px; color: var(--rose-soft); }
+    .icon-pill {
+      background: var(--burgundy-card);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      border-radius: 12px;
+      padding: 7px 11px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ny-banner {
+      background: linear-gradient(90deg, rgba(243,198,119,0.18), rgba(145,27,66,0.65), rgba(243,198,119,0.18));
+      border: 1px solid var(--gold-dim);
+      border-radius: 14px;
+      padding: 9px 12px;
+      text-align: center;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .ny-banner strong { color: var(--gold); display: block; font-size: 14px; }
 
     .card {
-      background: var(--card-bg);
+      background: var(--burgundy-card);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 16px;
-      backdrop-filter: blur(8px);
-    }
-
-    .grid-2 .card { margin-bottom: 0; text-align: center; }
-    .metric-val { font-size: 1.6rem; font-weight: 800; color: var(--gold); margin: 6px 0 2px; }
-    .metric-lbl { font-size: 0.82rem; color: var(--rose-muted); }
-
-    .section-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--gold);
+      padding: 15px;
       margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
     }
-
-    .timeline { list-style: none; display: grid; gap: 10px; }
-    .timeline li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 12px;
-      border-radius: 14px;
-      background: rgba(38, 5, 12, 0.52);
-      border: 1px solid rgba(231, 198, 135, 0.14);
-      font-size: 0.9rem;
-    }
-    .timeline span:last-child { color: var(--gold); font-weight: 600; }
-
-    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn {
-      flex: 1;
-      min-width: 140px;
-      padding: 11px 14px;
-      border-radius: 14px;
+    .mood-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .mood-btn {
+      background: rgba(36, 6, 18, 0.55);
       border: 1px solid var(--border);
-      background: rgba(231, 198, 135, 0.14);
-      color: var(--rose-mist);
-      font-family: inherit;
-      font-weight: 600;
+      border-radius: 16px;
+      padding: 14px 10px;
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
       cursor: pointer;
     }
+    .mood-btn.active { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+    .quote-box {
+      background: rgba(25, 4, 12, 0.5);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--rose-soft);
+      line-height: 1.7;
+    }
 
-    .note-input {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(24, 3, 8, 0.75);
-      color: var(--rose-mist);
-      font-family: inherit;
+    /* Nasheed Card */
+    .nasheed-card { padding: 12px 14px; }
+    .nasheed-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .play-btn {
+      width: 44px; height: 44px; border-radius: 50%; border: none;
+      background: linear-gradient(135deg, var(--gold), #cf9336);
+      color: #260612; font-size: 16px; font-weight: 800; cursor: pointer; flex-shrink: 0;
+    }
+    .player-meta { flex: 1; }
+    .player-meta strong { display: block; font-size: 14px; color: var(--gold); }
+    .player-meta span { font-size: 12px; color: var(--muted); }
+    .wave { display: flex; align-items: center; gap: 3px; height: 22px; }
+    .wave i { display: block; width: 3px; height: 8px; border-radius: 99px; background: var(--gold); opacity: 0.5; }
+    .playing .wave i { animation: eq 0.8s ease-in-out infinite; opacity: 1; }
+    .playing .wave i:nth-child(2) { animation-delay: 0.15s; height: 18px; }
+    .playing .wave i:nth-child(3) { animation-delay: 0.3s; height: 12px; }
+    @keyframes eq { 0%,100% { transform: scaleY(0.5); } 50% { transform: scaleY(1.35); } }
+    .expand-arrow {
+      color: var(--gold);
+      font-size: 20px;
+      font-weight: 800;
+      transition: transform 0.28s ease;
+      padding: 0 4px;
+    }
+    .nasheed-card.open .expand-arrow { transform: rotate(180deg); }
+    .nasheed-drawer {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.45s ease, opacity 0.3s ease, margin-top 0.3s ease;
+    }
+    .nasheed-card.open .nasheed-drawer {
+      max-height: 640px;
+      opacity: 1;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .nasheed-note {
+      font-size: 12.5px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .nasheed-embed-wrap {
       margin-bottom: 10px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: rgba(24, 4, 12, 0.7);
+    }
+    .nasheed-embed-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 205px;
+      border: 0;
+    }
+    .nasheed-lyrics {
+      background: rgba(24, 4, 12, 0.55);
+      border: 1px solid rgba(243, 198, 119, 0.2);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      line-height: 1.9;
+      color: var(--rose-soft);
+      text-align: center;
+    }
+    .nasheed-link {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .notes-list { list-style: none; display: grid; gap: 8px; margin-top: 10px; }
-    .notes-list li {
-      padding: 10px 12px;
+    /* 2027 Countdown */
+    .ny-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
+    .ny-box {
+      background: rgba(24, 4, 12, 0.65);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border-right: 3px solid var(--gold);
-      font-size: 0.9rem;
+      padding: 8px 4px;
+      text-align: center;
     }
+    .ny-val { font-size: 20px; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .ny-lbl { font-size: 11px; color: var(--muted); }
+    .bar-wrap { height: 8px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #d89b3c, #ff8fa3); width: 0%; }
+
+    /* Daily 12 PM */
+    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; color: var(--gold); font-weight: 700; }
+    .daily-text { font-size: 15px; line-height: 1.85; margin-bottom: 12px; }
+    .btn-row { display: flex; gap: 8px; }
+    .btn-gold {
+      flex: 1; border: none; border-radius: 12px; padding: 10px;
+      background: linear-gradient(135deg, var(--gold), #d6993b);
+      color: #260612; font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+    .btn-dark {
+      flex: 1; border: 1px solid var(--border); border-radius: 12px; padding: 10px;
+      background: rgba(28, 5, 13, 0.6); color: var(--text); font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+
+    /* Tabs */
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    input, textarea {
+      width: 100%; background: rgba(24,4,12,0.65); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; color: #fff; font-family: 'Cairo', sans-serif; margin-bottom: 8px;
+    }
+    .list-row {
+      background: rgba(24,4,12,0.5); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: rgba(34, 6, 17, 0.94); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px;
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--muted); font-family: 'Cairo', sans-serif;
+      font-size: 11px; font-weight: 700; padding: 6px 2px; cursor: pointer; border-radius: 10px;
+    }
+    .nav-btn.active { color: var(--gold); background: rgba(243,198,119,0.12); }
+    .nav-btn span { display: block; font-size: 17px; }
   </style>
 </head>
 <body>
 
-  <section id="royal-gate" aria-label="بوابة الدخول">
-    <div class="crown-badge">✦ أول سنة خطوبة • 2027 ✦</div>
-    <div class="royal-logo">شهد</div>
-    <h2 class="gate-title">أهلًا بكِ يا شهد</h2>
-    <div class="gate-nickname" id="gate-nickname">شوشتي</div>
-    <p class="gate-sub">نبدأ 2027 وإحنا مع بعض بخطوة أعمق وأجمل. جاهزة تفتحي عالمنا الصغير؟</p>
-    <button class="enter-btn" id="enter-btn" type="button">ادخلي عالمك ♥</button>
+  <!-- شاشة الدخول -->
+  <section class="splash" id="splash">
+    <div class="badge">✨ نسخة خاصة لـ شهد</div>
+    <div class="crest-wrap">
+      <span class="crown">👑</span>
+      <div class="crest">شهد</div>
+    </div>
+    <h1>أهلاً بيكي في عالمنا</h1>
+    <p>هدية مخصوصة ليكي لوحدك يا شوشتي 💖</p>
+    <div class="nick-pill" id="splashNick">حياتي 🌟</div>
+    <button class="enter-btn" onclick="enterApp()">دخول الآن ←</button>
   </section>
 
+  <!-- التطبيق الرئيسي -->
   <main class="app">
-    <header class="hero">
-      <div class="year-pill">2027 • عامنا الأول مخطوبين</div>
-      <h1>عالم شهد</h1>
-      <p class="sub" id="daily-message">رسالة 12:00 الظهر: كل عام وأنتِ أجمل بداية في 2027.</p>
-    </header>
+    <div class="topbar">
+      <button class="icon-pill" onclick="switchTab('story')">📅</button>
+      <div class="topbar-title">
+        <h2>عالم شهد 👑</h2>
+        <span id="topNick">روحي ♥</span>
+      </div>
+      <button class="icon-pill" onclick="switchTab('more')">👑</button>
+    </div>
 
-    <section class="grid-2">
+    <div class="ny-banner">
+      <strong>✨ بداية سنة جديدة 2027 سوا</strong>
+      أيام قليلة وندخل 2027 ومع بعض دايمًا 🤍
+    </div>
+
+    <!-- الرئيسية -->
+    <div class="tab-pane active" id="tab-home">
       <div class="card">
-        <div class="metric-lbl">العد التنازلي لـ 2027</div>
-        <div class="metric-val" id="cd-2027">--</div>
-        <div class="metric-lbl">يوم</div>
+        <div class="mood-grid">
+          <button class="mood-btn" id="btnSad" onclick="setMood('sad')">لما أكون متضايقة 😔</button>
+          <button class="mood-btn active" id="btnMiss" onclick="setMood('miss')">دوسي هنا لما أوحشك 🥺</button>
+        </div>
+        <div class="quote-box" id="moodQuote">غمضي عينك ثانية يا بنوتي.. أنا دايمًا جنبك وبحبك قد الدنيا كلها 🌸❤️</div>
       </div>
+
+      <!-- كارت الأنشودة -->
+      <div class="card nasheed-card" id="nasheedCard">
+        <div class="nasheed-top" onclick="toggleNasheedExpand(event)" role="button" tabindex="0" aria-expanded="false">
+          <button class="play-btn" id="nasheedPlayBtn" type="button" onclick="event.stopPropagation(); toggleNasheedDrawerAndFrame()">▶</button>
+          <div class="player-meta">
+            <strong>بشراكي اليوم أيا عمري</strong>
+            <span id="nasheedStatus">د. محمد مغاوري • دوسي لفتح المشغل والكلمات</span>
+          </div>
+          <div class="wave"><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="expand-arrow" id="nasheedArrow">⌄</span>
+        </div>
+
+        <div class="nasheed-drawer" id="nasheedDrawer">
+          <div class="nasheed-note">
+            يا أم عدي.. كلمات: عماد عيد • إنشاد وألحان: د. محمد مغاوري 🤍✨
+          </div>
+
+          <div class="nasheed-embed-wrap" id="nasheedEmbedWrap"></div>
+
+          <div class="nasheed-lyrics">
+            بُشراكِ اليومَ أيا عُمري .. فالآنَ تحقَّقَ ما رُمْـنـا<br />
+            بـحـلالِ اللّٰهِ تـجَـمَّـعـنـا .. ولأجلهِ كُنَّا قد صُـمْنـا<br />
+            يا سَكَنَ النفسِ ومَأْمَنَها .. قَرِّي عينًا، قد أَكمْلَنا نِصفَ الدينِ
+          </div>
+
+          <div class="btn-row" style="margin-top:10px;">
+            <a class="btn-gold nasheed-link" href="https://youtu.be/Xn4IdApc2CY?si=QTN-Tryw-nJe4bhC" target="_blank" rel="noopener noreferrer">
+              🎧 فتح على YouTube
+            </a>
+            <button class="btn-dark" type="button" onclick="copyNasheedLink()">📋 نسخ اللينك</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- عداد 2027 -->
       <div class="card">
-        <div class="metric-lbl">العد التنازلي للفرح</div>
-        <div class="metric-val" id="cd-wedding">--</div>
-        <div class="metric-lbl">23 / 7 / 2029</div>
+        <div class="card-head">
+          <span>✨ داخلين على سنة 2027 سوا</span>
+          <span id="nyPct"></span>
+        </div>
+        <div class="ny-grid" id="nyCountdown"></div>
+        <div class="bar-wrap"><div class="bar-fill" id="nyBar"></div></div>
+        <div style="text-align:center;font-size:12px;color:var(--rose-soft);margin-top:8px;">
+          كل سنة وإنتي معايا وفي قلبي يا شهودتي 🥂❤️
+        </div>
       </div>
-    </section>
 
-    <section class="card">
-      <div class="section-title">
-        <span>محطاتنا</span>
-        <button class="btn" style="flex:0;min-width:auto;padding:5px 12px;font-size:0.8rem;" onclick="openGate()">إعادة البوابة</button>
+      <!-- رسالة الساعة 12 -->
+      <div class="card">
+        <div class="card-head">
+          <span>📩 رسالة الساعة 12 ليكي</span>
+          <span id="todayLabel"></span>
+        </div>
+        <div class="daily-text" id="dailyMsg"></div>
+        <div class="btn-row">
+          <button class="btn-gold" onclick="requestNotif()">🔔 تفعيل إشعارات الساعة 12</button>
+          <button class="btn-dark" onclick="testNotif()">✨ تجربة الإشعار</button>
+        </div>
       </div>
-      <ul class="timeline">
-        <li><span>أول مكالمة مع والدها</span><span>13 / 6 / 2026</span></li>
-        <li><span>أول زيارة</span><span>20 / 6 / 2026</span></li>
-        <li><span>مكالمة الأهل</span><span>16 / 7 / 2026</span></li>
-        <li><span>قراءة الفاتحة</span><span>23 / 7 / 2026</span></li>
-        <li><span>حفل الخطوبة الرسمي</span><span>6 / 9 / 2026</span></li>
-        <li><span>الفرح المتوقع</span><span>23 / 7 / 2029</span></li>
-      </ul>
-    </section>
 
-    <section class="card">
-      <div class="section-title"><span>إشعار الساعة 12:00 ظهرًا</span></div>
-      <div class="btn-row">
-        <button class="btn" type="button" onclick="enableDailyReminder()">تفعيل إشعار 12:00 الظهر</button>
-        <button class="btn" type="button" onclick="previewNoonMessage()">معاينة رسالة اليوم</button>
+      <!-- عداد الفرح -->
+      <div class="card">
+        <div class="card-head">
+          <span>⏳ عداد الفرح (23/7/2029)</span>
+          <span id="weddingCompact"></span>
+        </div>
+        <div class="bar-wrap"><div class="bar-fill" id="weddingBar"></div></div>
       </div>
-    </section>
+    </div>
 
-    <section class="card">
-      <div class="section-title"><span>أماني وذكريات 2027</span></div>
-      <input class="note-input" id="note-input" type="text" placeholder="اكتبي أمنية أو ذكرى لـ 2027..." />
-      <button class="btn" style="width:100%;" type="button" onclick="addNote()">حفظ في القائمة</button>
-      <ul class="notes-list" id="notes-list"></ul>
-    </section>
+    <!-- حكايتنا -->
+    <div class="tab-pane" id="tab-story">
+      <div class="card">
+        <div class="card-head"><span>🗓️ محطات حكايتنا</span></div>
+        <div class="list-row"><span>أول مكالمة لوالدك</span><strong>13/6/2026</strong></div>
+        <div class="list-row"><span>أول زيارة لبيتكم</span><strong>20/6/2026</strong></div>
+        <div class="list-row"><span>قراية الفاتحة</span><strong>23/7/2026</strong></div>
+        <div class="list-row"><span>الخطوبة</span><strong>6/9/2026</strong></div>
+        <div class="list-row"><span>بداية 2027 سوا</span><strong>1/1/2027</strong></div>
+        <div class="list-row"><span>الفرح بإذن الله</span><strong>23/7/2029</strong></div>
+      </div>
+    </div>
+
+    <!-- برطمان -->
+    <div class="tab-pane" id="tab-jar">
+      <div class="card">
+        <div class="card-head"><span>🫙 برطمان الدعوات والذكريات</span></div>
+        <input id="jarTitle" placeholder="عنوان الذكرى أو الدعوة..." />
+        <textarea id="jarNote" rows="2" placeholder="اكتبي حاجة حلوة حصلت بيننا..."></textarea>
+        <button class="btn-gold" style="width:100%;" onclick="addJar()">حفظ في البرطمان</button>
+        <div id="jarList" style="margin-top:10px;"></div>
+      </div>
+    </div>
+
+    <!-- أحلامنا -->
+    <div class="tab-pane" id="tab-wishes">
+      <div class="card">
+        <div class="card-head"><span>✨ أحلامنا في 2027 وبعدها</span></div>
+        <div style="display:flex;gap:8px;">
+          <input id="wishInput" style="margin:0;" placeholder="حلم جديد..." />
+          <button class="btn-gold" style="flex:0 0 80px;" onclick="addWish()">إضافة</button>
+        </div>
+        <div id="wishList" style="margin-top:10px;"></div>
+      </div>
+    </div>
+
+    <!-- المزيد -->
+    <div class="tab-pane" id="tab-more">
+      <div class="card">
+        <div class="card-head"><span>💌 رسائل سريعة</span></div>
+        <p style="font-size:14px;line-height:1.8;color:var(--rose-soft);">
+          تم ربط أنشودة «بشراكي اليوم أيا عمري» بالرابط المباشر على يوتيوب، ويمكنك فتحها أو نسخ اللينك من داخل الكارت.
+        </p>
+      </div>
+    </div>
   </main>
 
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')"><span>🏠</span>الرئيسية</button>
+    <button class="nav-btn" data-tab="story" onclick="switchTab('story')"><span>📅</span>حكايتنا</button>
+    <button class="nav-btn" data-tab="jar" onclick="switchTab('jar')"><span>🫙</span>برطمان</button>
+    <button class="nav-btn" data-tab="wishes" onclick="switchTab('wishes')"><span>✨</span>أحلامنا</button>
+    <button class="nav-btn" data-tab="more" onclick="switchTab('more')"><span>•••</span>المزيد</button>
+  </nav>
+
   <script>
-    const nicknames = ["شوشتي", "شهدوتي", "أم عدي", "أم حور", "ست البنات"];
-    const noonMessages = [
-      "الساعة 12:00 الظهر: 2027 أول سنة نبدأها وإحنا مخطوبين، ووجودك هو أحلى رزق.",
-      "الساعة 12:00 الظهر: يا شوشتي، كل يوم بيقربنا خطوة من 23/7/2029.",
-      "الساعة 12:00 الظهر: ضحكتك في 2027 هي العنوان اللي نفسي يكمل العمر كله."
-    ];
-
-    let nickIdx = 0;
-    const nickEl = document.getElementById("gate-nickname");
+    const nicknames = ['حياتي 🌟', 'دنيتي 🌍', 'قلبي 💖', 'روحي ♥', 'عمري ✨', 'أم عدي 👑'];
+    let nIdx = 0;
     setInterval(() => {
-      nickIdx = (nickIdx + 1) % nicknames.length;
-      nickEl.textContent = nicknames[nickIdx];
-    }, 1800);
+      nIdx = (nIdx + 1) % nicknames.length;
+      document.getElementById('splashNick').textContent = nicknames[nIdx];
+      document.getElementById('topNick').textContent = nicknames[nIdx];
+    }, 2200);
 
-    const gate = document.getElementById("royal-gate");
-    document.getElementById("enter-btn").addEventListener("click", () => gate.classList.add("hidden"));
-    function openGate() { gate.classList.remove("hidden"); }
+    function enterApp() { document.getElementById('splash').classList.add('hide'); }
 
-    function updateCountdowns() {
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      document.querySelector(`.nav-btn[data-tab="${tab}"]`).classList.add('active');
+    }
+
+    function setMood(mode) {
+      document.getElementById('btnSad').classList.toggle('active', mode === 'sad');
+      document.getElementById('btnMiss').classList.toggle('active', mode === 'miss');
+      document.getElementById('moodQuote').textContent = mode === 'sad'
+        ? 'حقك عليا يا قلبي.. خدي نفس عميق وافتكري إن مفيش حاجة تستاهل زعلك وأنا جنبك 🤍'
+        : 'غمضي عينك ثانية يا بنوتي.. أنا دايمًا جنبك وبحبك قد الدنيا كلها 🌸❤️';
+    }
+
+    const NASHEED_VIDEO_ID = 'Xn4IdApc2CY';
+    const NASHEED_URL = 'https://youtu.be/Xn4IdApc2CY?si=QTN-Tryw-nJe4bhC';
+    let nasheedLoaded = false;
+
+    function mountNasheedIframe(autoplay = false) {
+      const wrap = document.getElementById('nasheedEmbedWrap');
+      if (!wrap) return;
+      const src = `https://www.youtube-nocookie.com/embed/${NASHEED_VIDEO_ID}?rel=0${autoplay ? '&autoplay=1' : ''}`;
+      wrap.innerHTML = `<iframe src="${src}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="بشراكي اليوم أيا عمري"></iframe>`;
+      nasheedLoaded = true;
+    }
+
+    function toggleNasheedExpand(e) {
+      if (e && e.key && e.key !== 'Enter' && e.key !== ' ') return;
+      if (e && e.key) e.preventDefault();
+      const card = document.getElementById('nasheedCard');
+      const top = card.querySelector('.nasheed-top');
+      const isOpen = card.classList.toggle('open');
+      top.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen && !nasheedLoaded) mountNasheedIframe(false);
+    }
+
+    function toggleNasheedDrawerAndFrame() {
+      const card = document.getElementById('nasheedCard');
+      const btn = document.getElementById('nasheedPlayBtn');
+      const status = document.getElementById('nasheedStatus');
+      const top = card.querySelector('.nasheed-top');
+
+      card.classList.add('open');
+      card.classList.add('playing');
+      top.setAttribute('aria-expanded', 'true');
+      mountNasheedIframe(true);
+      btn.textContent = '❚❚';
+      status.textContent = 'تم فتح المشغل • استمتعوا سوا';
+    }
+
+    function copyNasheedLink() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(NASHEED_URL).catch(() => {});
+      }
+      document.getElementById('nasheedStatus').textContent = 'تم نسخ لينك الأنشودة ✓';
+    }
+
+    const messages = [
+      'افتكري دايمًا إن فيه واحد بيحبك من قلبه ومستني اليوم اللي نكون فيه في بيت واحد يا أم عدي 🤍',
+      'داخلين على 2027 وأنا مش عايز غيرك تفضلي منورة أيامي يا شوشتي ✨',
+      'كل يوم بيقربنا من حلمنا سوا أحلى من اللي قبله يا شهودتي 💖'
+    ];
+    const nowInit = new Date();
+    document.getElementById('todayLabel').textContent = nowInit.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+    document.getElementById('dailyMsg').textContent = messages[nowInit.getDate() % messages.length];
+
+    function requestNotif() {
+      if (!('Notification' in window)) return alert('المتصفح لا يدعم الإشعارات المباشرة');
+      Notification.requestPermission().then(p => { if (p === 'granted') alert('تم تفعيل إشعارات الساعة 12 ❤️'); });
+    }
+    function testNotif() {
+      const txt = document.getElementById('dailyMsg').textContent;
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification('رسالة لـ شهد 👑', { body: txt });
+      } else alert(txt);
+    }
+
+    const start2026 = new Date('2026-01-01T00:00:00');
+    const ny2027 = new Date('2027-01-01T00:00:00');
+    const fatiha = new Date('2026-07-23T00:00:00');
+    const wedding = new Date('2029-07-23T00:00:00');
+
+    function tick() {
       const now = new Date();
-      const y2027 = new Date(2027, 0, 1, 0, 0, 0);
-      const wedding = new Date(2029, 6, 23, 0, 0, 0);
-      document.getElementById("cd-2027").textContent = Math.max(0, Math.ceil((y2027 - now) / 86400000));
-      document.getElementById("cd-wedding").textContent = Math.max(0, Math.ceil((wedding - now) / 86400000));
-    }
-    updateCountdowns();
+      const diff = Math.max(0, ny2027 - now);
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('nyCountdown').innerHTML = `
+        <div class="ny-box"><div class="ny-val">${d}</div><div class="ny-lbl">يوم</div></div>
+        <div class="ny-box"><div class="ny-val">${h}</div><div class="ny-lbl">ساعة</div></div>
+        <div class="ny-box"><div class="ny-val">${m}</div><div class="ny-lbl">دقيقة</div></div>
+        <div class="ny-box"><div class="ny-val">${s}</div><div class="ny-lbl">ثانية</div></div>
+      `;
+      const nyPct = Math.min(100, Math.max(0, ((now - start2026) / (ny2027 - start2026)) * 100));
+      document.getElementById('nyBar').style.width = nyPct.toFixed(1) + '%';
+      document.getElementById('nyPct').textContent = nyPct.toFixed(1) + '%';
 
-    function previewNoonMessage() {
-      const dayIndex = new Date().getDate() % noonMessages.length;
-      document.getElementById("daily-message").textContent = noonMessages[dayIndex];
+      const wDiff = Math.max(0, wedding - now);
+      const wd = Math.floor(wDiff / 86400000);
+      const wh = Math.floor((wDiff % 86400000) / 3600000);
+      const wm = Math.floor((wDiff % 3600000) / 60000);
+      document.getElementById('weddingCompact').textContent = `باقي ${wd} يوم و ${wh} س : ${wm} د`;
+      const wPct = Math.min(100, Math.max(0, ((now - fatiha) / (wedding - fatiha)) * 100));
+      document.getElementById('weddingBar').style.width = wPct.toFixed(1) + '%';
     }
-    previewNoonMessage();
+    tick(); setInterval(tick, 1000);
 
-    async function enableDailyReminder() {
-      if (!("Notification" in window)) {
-        alert("المتصفح ده لا يدعم الإشعارات المباشرة؛ أضيفي التطبيق للشاشة الرئيسية.");
-        return;
-      }
-      const perm = await Notification.requestPermission();
-      if (perm === "granted") {
-        localStorage.setItem("shahd_noon_enabled", "1");
-        new Notification("عالم شهد • 2027", { body: noonMessages[new Date().getDate() % noonMessages.length] });
-      }
+    let jar = JSON.parse(localStorage.getItem('shahd_jar_2027') || '[]');
+    let wishes = JSON.parse(localStorage.getItem('shahd_wishes_2027') || '[]');
+    function renderLists() {
+      document.getElementById('jarList').innerHTML = jar.map((x, i) => `<div class="list-row"><div><strong>${x.t}</strong><div style="font-size:12px;color:var(--muted);">${x.n}</div></div><button class="icon-pill" onclick="jar.splice(${i},1);saveLists()">🗑️</button></div>`).join('');
+      document.getElementById('wishList').innerHTML = wishes.map((x, i) => `<div class="list-row"><span>${x}</span><button class="icon-pill" onclick="wishes.splice(${i},1);saveLists()">🗑️</button></div>`).join('');
     }
+    function saveLists() { localStorage.setItem('shahd_jar_2027', JSON.stringify(jar)); localStorage.setItem('shahd_wishes_2027', JSON.stringify(wishes)); renderLists(); }
+    function addJar() { const t = jarTitle.value.trim(); if (!t) return; jar.unshift({ t, n: jarNote.value.trim() }); jarTitle.value = jarNote.value = ''; saveLists(); }
+    function addWish() { const w = wishInput.value.trim(); if (!w) return; wishes.unshift(w); wishInput.value = ''; saveLists(); }
+    renderLists();
 
-    const NOTES_KEY = "shahd_2027_notes";
-    function renderNotes() {
-      const list = document.getElementById("notes-list");
-      const items = JSON.parse(localStorage.getItem(NOTES_KEY) || "[]");
-      list.innerHTML = items.map(t => `<li>${t.replace(/</g, "&lt;")}</li>`).join("");
-    }
-    function addNote() {
-      const input = document.getElementById("note-input");
-      const val = input.value.trim();
-      if (!val) return;
-      const items = JSON.parse(localStorage.getItem(NOTES_KEY) || "[]");
-      items.unshift(val);
-      localStorage.setItem(NOTES_KEY, JSON.stringify(items));
-      input.value = "";
-      renderNotes();
-    }
-    renderNotes();
-
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=2027-burgundy").then(reg => reg.update()).catch(() => {});
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
     }
   </script>
 </body>
